@@ -61,7 +61,7 @@ function ContactSection() {
           </ContactItem>
         </ContactDetails>
         {state.succeeded ? (
-          <SuccessMessage>{t("contact.success")}</SuccessMessage>
+          <SuccessMessage role="status">{t("contact.success")}</SuccessMessage>
         ) : (
           <ContactForm onSubmit={handleSubmit}>
             <FormLabel htmlFor="name">{t("contact.name")}</FormLabel>
@@ -104,7 +104,7 @@ function ContactSection() {
             />
             <ValidationError
               prefix={t("contact.message")}
-              field="messagio"
+              field="message"
               errors={state.errors}
             />
 
