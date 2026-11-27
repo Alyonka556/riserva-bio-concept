@@ -1,8 +1,9 @@
 import { lazy, Suspense } from "react";
 import "./App.css";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, matchPath } from "react-router-dom";
 
 import Header from "./components/Header";
+import PageMeta from "./components/PageMeta";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -15,9 +16,11 @@ function App() {
   const location = useLocation();
 
   const isNotFound =
-    location.pathname !== "/" && location.pathname !== "/riconoscimenti";
+    !matchPath("/", location.pathname) &&
+    !matchPath("/riconoscimenti", location.pathname);
   return (
     <>
+      <PageMeta />
       <ScrollToHash />
       {!isNotFound && <Header />}
 

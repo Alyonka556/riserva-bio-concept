@@ -5,6 +5,23 @@ i18n.use(initReactI18next).init({
   resources: {
     it: {
       translation: {
+        seo: {
+          home: {
+            title: "La Riserva Bio Concept — Olio biologico di Tuscania",
+            description:
+              "Scopri il concept La Riserva Bio: olio extra vergine di oliva biologico di Tuscania, il territorio della Tuscia e la storia dell’azienda.",
+          },
+          awards: {
+            title: "Riconoscimenti e progetti — La Riserva Bio Concept",
+            description:
+              "Scopri i riconoscimenti de La Riserva Bio, dal primo premio Orii del Lazio 2025 ai premi storici e al progetto di sviluppo del mercato europeo.",
+          },
+          notFound: {
+            title: "Pagina non trovata — La Riserva Bio Concept",
+            description:
+              "La pagina richiesta non esiste. Torna alla home del concept La Riserva Bio per scoprire l’olio biologico di Tuscania.",
+          },
+        },
         hero: {
           title: "La Riserva Bio",
           subtitle: "Olio Biologico italiano, dalla terra alla tavola.",
@@ -73,6 +90,23 @@ i18n.use(initReactI18next).init({
 
     en: {
       translation: {
+        seo: {
+          home: {
+            title: "La Riserva Bio Concept — Organic olive oil from Tuscania",
+            description:
+              "Explore the La Riserva Bio concept: organic extra virgin olive oil from Tuscania, the Tuscia region and the story of the company.",
+          },
+          awards: {
+            title: "Awards and projects — La Riserva Bio Concept",
+            description:
+              "Explore La Riserva Bio’s awards, from first prize at Orii del Lazio 2025 to earlier honours and its European market development project.",
+          },
+          notFound: {
+            title: "Page not found — La Riserva Bio Concept",
+            description:
+              "The requested page does not exist. Return to the La Riserva Bio concept homepage to discover organic olive oil from Tuscania.",
+          },
+        },
         hero: {
           title: "La Riserva Bio",
           subtitle: "Italian organic olive oil, from the land to your table.",
@@ -139,6 +173,23 @@ i18n.use(initReactI18next).init({
     },
     de: {
       translation: {
+        seo: {
+          home: {
+            title: "La Riserva Bio Concept — Bio-Olivenöl aus Tuscania",
+            description:
+              "Entdecken Sie das Konzept La Riserva Bio: natives Bio-Olivenöl extra aus Tuscania, die Region Tuscia und die Geschichte des Unternehmens.",
+          },
+          awards: {
+            title: "Auszeichnungen und Projekte — La Riserva Bio Concept",
+            description:
+              "Entdecken Sie die Auszeichnungen von La Riserva Bio, den ersten Preis bei Orii del Lazio 2025 und das Projekt zur Erschließung europäischer Märkte.",
+          },
+          notFound: {
+            title: "Seite nicht gefunden — La Riserva Bio Concept",
+            description:
+              "Die angeforderte Seite existiert nicht. Kehren Sie zur Startseite von La Riserva Bio Concept zurück und entdecken Sie Bio-Olivenöl aus Tuscania.",
+          },
+        },
         hero: {
           title: "La Riserva Bio",
           subtitle:
@@ -213,6 +264,23 @@ i18n.use(initReactI18next).init({
     },
     fr: {
       translation: {
+        seo: {
+          home: {
+            title: "La Riserva Bio Concept — Huile d’olive bio de Tuscania",
+            description:
+              "Découvrez le concept La Riserva Bio : huile d’olive extra vierge biologique de Tuscania, territoire de la Tuscia et histoire de l’entreprise.",
+          },
+          awards: {
+            title: "Distinctions et projets — La Riserva Bio Concept",
+            description:
+              "Découvrez les distinctions de La Riserva Bio, du premier prix Orii del Lazio 2025 aux récompenses historiques et au projet de développement européen.",
+          },
+          notFound: {
+            title: "Page introuvable — La Riserva Bio Concept",
+            description:
+              "La page demandée n’existe pas. Retrouvez l’accueil du concept La Riserva Bio pour découvrir l’huile d’olive biologique de Tuscania.",
+          },
+        },
         hero: {
           title: "La Riserva Bio",
           subtitle:
