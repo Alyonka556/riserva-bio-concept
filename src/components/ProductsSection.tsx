@@ -1,0 +1,104 @@
+import { useEffect, useState } from "react";
+import { products } from "../data/products";
+const CART_STORAGE_KEY = "riserva-bio-cart";
+
+export default function ProductsSection() {
+  const [cart, setCart] = useState<Record<string, number>>(() => {
+    try {
+      const saved = localStorage.getItem(CART_STORAGE_KEY);
+      return saved ? (JSON.parse(saved) ?? {}) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  }, [cart]);
+
+  function addToCart(productId: string) {
+    setCart((previousCart) => ({
+      ...previousCart,
+      [productId]: (previousCart[productId] ?? 0) + 1,
+    }));
+  }
+  function removeFromCart(productId: string, removeAll = false) {
+    setCart((previousCart) => {
+      const quantity = previousCart[productId] ?? 0;
+
+      if (quantity === 0) return previousCart;
+
+      const nextCart = { ...previousCart };
+
+      if (removeAll || quantity === 1) {
+        delete nextCart[productId];
+      } else {
+        nextCart[productId] = quantity - 1;
+      }
+
+      return nextCart;
+    });
+  }
+  const formatPrice = new Intl.NumberFormat("it-IT", {
+    style: "currency",
+    currency: "EUR",
+  });
+
+  const cartProducts = products.filter(
+    (product) => (cart[product.id] ?? 0) > 0,
+  );
+
+  const totalCents = cartProducts.reduce(
+    (total, product) => total + product.priceCents * (cart[product.id] ?? 0),
+    0,
+  );
+
+  return (
+    <section aria-labelledby="products-title">
+      <h2 id="products-title">I nostri prodotti</h2>
+
+      <ul>
+        {products.map((product) => (
+          <li key={product.id}>
+            <h3>{product.name}</h3>
+            <p>{product.volumeMl} ml</p>
+            <p>{formatPrice.format(product.priceCents / 100)}</p>
+            <button type="button" onClick={() => addToCart(product.id)}>
+              Aggiungi al carrello
+            </button>
+            <p>Nel carrello: {cart[product.id] ?? 0}</p>
+          </li>
+        ))}
+      </ul>
+      <h2>Carrello</h2>
+
+      {cartProducts.length === 0 ? (
+        <p>Il carrello è vuoto.</p>
+      ) : (
+        <>
+          <ul>
+            {cartProducts.map((product) => (
+              <li key={product.id}>
+                {product.name} — {product.volumeMl} ml × {cart[product.id]}
+                <button
+                  type="button"
+                  aria-label={`Togli un'unità: ${product.name}, ${product.volumeMl} ml`}
+                  onClick={() => removeFromCart(product.id)}
+                >
+                  −
+                </button>
+                <button
+                  type="button"
+                  onClick={() => removeFromCart(product.id, true)}
+                >
+                  Rimuovi
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p>Totale: {formatPrice.format(totalCents / 100)}</p>
+        </>
+      )}
+    </section>
+  );
+}
