@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -15,6 +15,24 @@ import {
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMenuOpen]);
   const { t, i18n } = useTranslation();
   const changeLanguage = (language: string) => {
     i18n.changeLanguage(language);
@@ -36,7 +54,11 @@ function Header() {
         La Riserva Bio
       </Logo>
       {isMenuOpen && <MenuOverlay onClick={() => setIsMenuOpen(false)} />}
-      <Navigation aria-label="Navigazione principale" $isOpen={isMenuOpen}>
+      <Navigation
+        id="main-navigation"
+        aria-label="Navigazione principale"
+        $isOpen={isMenuOpen}
+      >
         <LanguageSwitcher>
           <LanguageButton
             $active={i18n.language === "it"}
@@ -84,8 +106,12 @@ function Header() {
       </Navigation>
 
       <MenuButton
-        aria-label="Apri menu"
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
+        ref={menuButtonRef}
+        type="button"
+        aria-label={t(isMenuOpen ? "nav.closeMenu" : "nav.openMenu")}
+        aria-expanded={isMenuOpen}
+        aria-controls="main-navigation"
+        onClick={() => setIsMenuOpen((previous) => !previous)}
       >
         ☰
       </MenuButton>

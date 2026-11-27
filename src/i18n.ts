@@ -28,6 +28,8 @@ i18n.use(initReactI18next).init({
           button: "Scopri il nostro olio",
         },
         nav: {
+          openMenu: "Apri menu",
+          closeMenu: "Chiudi menu",
           company: "Azienda",
           oil: "Il nostro olio",
           territory: "Territorio",
@@ -113,6 +115,8 @@ i18n.use(initReactI18next).init({
           button: "Discover our olive oil",
         },
         nav: {
+          openMenu: "Open menu",
+          closeMenu: "Close menu",
           company: "Company",
           oil: "Our oil",
           territory: "Territory",
@@ -198,6 +202,8 @@ i18n.use(initReactI18next).init({
         },
 
         nav: {
+          openMenu: "Menü öffnen",
+          closeMenu: "Menü schließen",
           company: "Unternehmen",
           oil: "Unser Olivenöl",
           territory: "Region",
@@ -289,6 +295,8 @@ i18n.use(initReactI18next).init({
         },
 
         nav: {
+          openMenu: "Ouvrir le menu",
+          closeMenu: "Fermer le menu",
           company: "Notre entreprise",
           oil: "Notre huile",
           territory: "Territoire",
