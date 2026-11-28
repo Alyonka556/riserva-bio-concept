@@ -47,9 +47,7 @@ i18n.use(initReactI18next).init({
           inCart: "Nel carrello",
           increaseQuantity: "	Aggiungi un’unità: {{product}}",
           decreaseQuantity: "Togli un’unità: {{product}}",
-          productNames: {
-            "olive-oil-500": "Olio extravergine di oliva biologico",
-          },
+          oliveOilName: "Olio extravergine di oliva biologico",
           demoNotice:
             "Catalogo dimostrativo. I prezzi sono di esempio e non è possibile effettuare ordini.",
         },
@@ -151,7 +149,7 @@ i18n.use(initReactI18next).init({
           inCart: "In cart",
           increaseQuantity: "Add one: {{product}}",
           decreaseQuantity: "	Remove one: {{product}}",
-          productNames: { "olive-oil-500": "Organic extra virgin olive oil" },
+          oliveOilName: "Organic extra virgin olive oil",
           demoNotice:
             "	Demo catalog. Prices are for illustration only, and orders cannot be placed.",
         },
@@ -253,6 +251,7 @@ i18n.use(initReactI18next).init({
           inCart: "Im Warenkorb",
           increaseQuantity: "	Eine Einheit hinzufügen: {{product}}",
           decreaseQuantity: "Eine Einheit entfernen: {{product}}",
+          oliveOilName: "Natives Bio-Olivenöl extra",
           productNames: { "olive-oil-500": "Natives Bio-Olivenöl extra" },
           demoNotice:
             "	Demo-Katalog. Die Preise dienen als Beispiele. Bestellungen sind nicht möglich.",
@@ -361,9 +360,7 @@ i18n.use(initReactI18next).init({
           inCart: "	Dans le panier",
           increaseQuantity: "	Ajouter une unité : {{product}}",
           decreaseQuantity: "Retirer une unité : {{product}}",
-          productNames: {
-            "olive-oil-500": "Huile d’olive extra vierge biologique",
-          },
+          oliveOilName: "Huile d’olive extra vierge biologique",
           demoNotice:
             "	Catalogue de démonstration. Les prix sont indicatifs et aucune commande ne peut être passée.",
         },

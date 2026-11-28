@@ -18,9 +18,12 @@ const CART_STORAGE_KEY = "riserva-bio-cart";
 export default function ProductsSection() {
   const { t, i18n } = useTranslation();
   function getProductName(product: (typeof products)[number]) {
-    return t(`shop.productNames.${product.id}`, {
+    return t("shop.oliveOilName", {
       defaultValue: product.name,
     });
+  }
+  function formatVolume(volumeMl: number) {
+    return volumeMl === 1000 ? "1 L" : `${volumeMl} ml`;
   }
   const [cart, setCart] = useState<Record<string, number>>(() => {
     try {
@@ -82,7 +85,7 @@ export default function ProductsSection() {
           <ProductCard key={product.id}>
             <ProductImage src={oliveImage} alt="" loading="lazy" />
             <h3>{getProductName(product)}</h3>
-            <p>{product.volumeMl} ml</p>
+            <p>{formatVolume(product.volumeMl)}</p>
             <p>{formatPrice.format(product.priceCents / 100)}</p>
 
             <button type="button" onClick={() => addToCart(product.id)}>
@@ -105,13 +108,13 @@ export default function ProductsSection() {
             <ul>
               {cartProducts.map((product) => (
                 <li key={product.id}>
-                  {getProductName(product)} — {product.volumeMl} ml ×{" "}
+                  {getProductName(product)} — {formatVolume(product.volumeMl)} ×{" "}
                   {cart[product.id]}
                   <CartActions>
                     <button
                       type="button"
                       aria-label={t("shop.decreaseQuantity", {
-                        product: `${getProductName(product)}, ${product.volumeMl} ml`,
+                        product: `${getProductName(product)}, ${formatVolume(product.volumeMl)}`,
                       })}
                       onClick={() => removeFromCart(product.id)}
                     >
@@ -120,7 +123,7 @@ export default function ProductsSection() {
                     <button
                       type="button"
                       aria-label={t("shop.increaseQuantity", {
-                        product: `${getProductName(product)}, ${product.volumeMl} ml`,
+                        product: `${getProductName(product)}, ${formatVolume(product.volumeMl)}`,
                       })}
                       onClick={() => addToCart(product.id)}
                     >
