@@ -36,6 +36,20 @@ i18n.use(initReactI18next).init({
           awards: "Riconoscimenti",
           contacts: "Contatti",
         },
+        shop: {
+          productsTitle: "I nostri prodotti",
+          cartTitle: "Carrello",
+          addToCart: "Aggiungi al carrello",
+          remove: "Rimuovi",
+          emptyCart: "Il carrello è vuoto.",
+          total: "Totale",
+          inCart: "Nel carrello",
+          increaseQuantity: "	Aggiungi un’unità: {{product}}",
+          decreaseQuantity: "Togli un’unità: {{product}}",
+          productNames: {
+            "olive-oil-500": "Olio extravergine di oliva biologico",
+          },
+        },
         oil: {
           title: "Il nostro olio",
           text1:
@@ -123,6 +137,18 @@ i18n.use(initReactI18next).init({
           awards: "Awards",
           contacts: "Contacts",
         },
+        shop: {
+          productsTitle: "Our products",
+          cartTitle: "Shopping cart",
+          addToCart: "Add to cart",
+          remove: "Remove",
+          emptyCart: "Your cart is empty.",
+          total: "Total",
+          inCart: "In cart",
+          increaseQuantity: "Add one: {{product}}",
+          decreaseQuantity: "	Remove one: {{product}}",
+          productNames: { "olive-oil-500": "Organic extra virgin olive oil" },
+        },
         oil: {
           title: "Our olive oil",
           text1:
@@ -209,6 +235,18 @@ i18n.use(initReactI18next).init({
           territory: "Region",
           awards: "Auszeichnungen",
           contacts: "Kontakt",
+        },
+        shop: {
+          productsTitle: "Unsere Produkte",
+          cartTitle: "Warenkorb",
+          addToCart: "In den Warenkorb",
+          remove: "Entfernen",
+          emptyCart: "	Der Warenkorb ist leer.",
+          total: "Gesamtsumme",
+          inCart: "Im Warenkorb",
+          increaseQuantity: "	Eine Einheit hinzufügen: {{product}}",
+          decreaseQuantity: "Eine Einheit entfernen: {{product}}",
+          productNames: { "olive-oil-500": "Natives Bio-Olivenöl extra" },
         },
 
         oil: {
@@ -302,6 +340,20 @@ i18n.use(initReactI18next).init({
           territory: "Territoire",
           awards: "Distinctions",
           contacts: "Contacts",
+        },
+        shop: {
+          productsTitle: "Nos produits",
+          cartTitle: "Panier",
+          addToCart: "Ajouter au panier",
+          remove: "Retirer",
+          emptyCart: "Le panier est vide.",
+          total: "Total",
+          inCart: "	Dans le panier",
+          increaseQuantity: "	Ajouter une unité : {{product}}",
+          decreaseQuantity: "Retirer une unité : {{product}}",
+          productNames: {
+            "olive-oil-500": "Huile d’olive extra vierge biologique",
+          },
         },
 
         oil: {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { products } from "../data/products";
-const CART_STORAGE_KEY = "riserva-bio-cart";
+
+import { useTranslation } from "react-i18next";
 
 import oliveImage from "../assets/hero-olive-480.webp";
 import {
@@ -12,7 +13,15 @@ import {
   CartPanel,
 } from "./ProductsSection.styled";
 
+const CART_STORAGE_KEY = "riserva-bio-cart";
+
 export default function ProductsSection() {
+  const { t, i18n } = useTranslation();
+  function getProductName(product: (typeof products)[number]) {
+    return t(`shop.productNames.${product.id}`, {
+      defaultValue: product.name,
+    });
+  }
   const [cart, setCart] = useState<Record<string, number>>(() => {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
@@ -49,7 +58,7 @@ export default function ProductsSection() {
       return nextCart;
     });
   }
-  const formatPrice = new Intl.NumberFormat("it-IT", {
+  const formatPrice = new Intl.NumberFormat(i18n.resolvedLanguage || "it", {
     style: "currency",
     currency: "EUR",
   });
@@ -65,46 +74,53 @@ export default function ProductsSection() {
 
   return (
     <ProductsContainer aria-labelledby="products-title">
-      <h2 id="products-title">I nostri prodotti</h2>
+      <h2 id="products-title">{t("shop.productsTitle")}</h2>
 
       <ProductList>
         {products.map((product) => (
           <ProductCard key={product.id}>
             <ProductImage src={oliveImage} alt="" loading="lazy" />
-            <h3>{product.name}</h3>
+            <h3>{getProductName(product)}</h3>
             <p>{product.volumeMl} ml</p>
             <p>{formatPrice.format(product.priceCents / 100)}</p>
 
             <button type="button" onClick={() => addToCart(product.id)}>
-              Aggiungi al carrello
+              {t("shop.addToCart")}
             </button>
 
-            <p>Nel carrello: {cart[product.id] ?? 0}</p>
+            <p>
+              {t("shop.inCart")}: {cart[product.id] ?? 0}
+            </p>
           </ProductCard>
         ))}
       </ProductList>
       <CartPanel aria-labelledby="cart-title">
-        <h2 id="cart-title">Carrello</h2>
+        <h2 id="cart-title">{t("shop.cartTitle")}</h2>
 
         {cartProducts.length === 0 ? (
-          <p>Il carrello è vuoto.</p>
+          <p>{t("shop.emptyCart")}</p>
         ) : (
           <>
             <ul>
               {cartProducts.map((product) => (
                 <li key={product.id}>
-                  {product.name} — {product.volumeMl} ml × {cart[product.id]}
+                  {getProductName(product)} — {product.volumeMl} ml ×{" "}
+                  {cart[product.id]}
                   <CartActions>
                     <button
                       type="button"
-                      aria-label={`Togli un'unità: ${product.name}, ${product.volumeMl} ml`}
+                      aria-label={t("shop.decreaseQuantity", {
+                        product: `${getProductName(product)}, ${product.volumeMl} ml`,
+                      })}
                       onClick={() => removeFromCart(product.id)}
                     >
                       −
                     </button>
                     <button
                       type="button"
-                      aria-label={`Aggiungi un'unità: ${product.name}, ${product.volumeMl} ml`}
+                      aria-label={t("shop.increaseQuantity", {
+                        product: `${getProductName(product)}, ${product.volumeMl} ml`,
+                      })}
                       onClick={() => addToCart(product.id)}
                     >
                       +
@@ -113,13 +129,15 @@ export default function ProductsSection() {
                       type="button"
                       onClick={() => removeFromCart(product.id, true)}
                     >
-                      Rimuovi
+                      {t("shop.remove")}
                     </button>
                   </CartActions>
                 </li>
               ))}
             </ul>
-            <p>Totale: {formatPrice.format(totalCents / 100)}</p>
+            <p>
+              {t("shop.total")}: {formatPrice.format(totalCents / 100)}
+            </p>
           </>
         )}
       </CartPanel>
