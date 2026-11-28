@@ -31,7 +31,7 @@ export const MenuOverlay = styled.div`
 export const Navigation = styled.nav<{ $isOpen: boolean }>`
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 16px;
   background-color: #faf8f2;
 
   @media screen and (max-width: 1024px) {
@@ -96,6 +96,7 @@ export const RouterNavLink = styled(Link)`
   font-size: 16px;
   text-decoration: none;
   color: #333;
+  white-space: nowrap;
   &:hover {
     color: #667a46;
   }

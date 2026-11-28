@@ -73,7 +73,7 @@ export default function ProductsSection() {
   );
 
   return (
-    <ProductsContainer aria-labelledby="products-title">
+    <ProductsContainer id="prodotti" aria-labelledby="products-title">
       <h2 id="products-title">{t("shop.productsTitle")}</h2>
       <p>{t("shop.demoNotice")}</p>
 

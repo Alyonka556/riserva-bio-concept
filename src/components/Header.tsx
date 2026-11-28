@@ -91,6 +91,9 @@ function Header() {
         <RouterNavLink to="/#olio" onClick={() => setIsMenuOpen(false)}>
           {t("nav.oil")}
         </RouterNavLink>
+        <RouterNavLink to="/#prodotti" onClick={() => setIsMenuOpen(false)}>
+          {t("nav.products")}
+        </RouterNavLink>
         <RouterNavLink to="/#territorio" onClick={() => setIsMenuOpen(false)}>
           {t("nav.territory")}
         </RouterNavLink>

@@ -35,6 +35,7 @@ i18n.use(initReactI18next).init({
           territory: "Territorio",
           awards: "Riconoscimenti",
           contacts: "Contatti",
+          products: "Prodotti",
         },
         shop: {
           productsTitle: "I nostri prodotti",
@@ -138,6 +139,7 @@ i18n.use(initReactI18next).init({
           territory: "Territory",
           awards: "Awards",
           contacts: "Contacts",
+          products: "Products",
         },
         shop: {
           productsTitle: "Our products",
@@ -239,6 +241,7 @@ i18n.use(initReactI18next).init({
           territory: "Region",
           awards: "Auszeichnungen",
           contacts: "Kontakt",
+          products: "Produkte",
         },
         shop: {
           productsTitle: "Unsere Produkte",
@@ -346,6 +349,7 @@ i18n.use(initReactI18next).init({
           territory: "Territoire",
           awards: "Distinctions",
           contacts: "Contacts",
+          products: "Produits",
         },
         shop: {
           productsTitle: "Nos produits",
