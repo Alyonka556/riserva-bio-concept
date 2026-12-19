@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { products } from "../data/products";
+import { products, type Product, type ProductCategory } from "../data/products";
 
 import { useTranslation } from "react-i18next";
 
@@ -13,18 +13,52 @@ import {
   CartPanel,
 } from "./ProductsSection.styled";
 
+const categories: (ProductCategory | "all")[] = [
+  "all",
+  "oil",
+  "appetizers",
+  "gift-sets",
+];
+
 const CART_STORAGE_KEY = "riserva-bio-cart";
 
 export default function ProductsSection() {
   const { t, i18n } = useTranslation();
-  function getProductName(product: (typeof products)[number]) {
-    return t("shop.oliveOilName", {
-      defaultValue: product.name,
-    });
+  console.log("Products:", products.length, products);
+  const [activeCategory, setActiveCategory] =
+  useState<ProductCategory | "all">("all");
+ function getProductName(product: Product): string {
+  return t(product.nameKey, {
+    defaultValue: product.name,
+  });
+}
+function formatVolume(volumeMl: number): string {
+  return volumeMl >= 1000
+    ? `${volumeMl / 1000} L`
+    : `${volumeMl} ml`;
+}
+
+function formatProductSize(product: Product): string {
+  if (product.volumeMl !== undefined) {
+    return formatVolume(product.volumeMl);
   }
-  function formatVolume(volumeMl: number) {
-    return volumeMl === 1000 ? "1 L" : `${volumeMl} ml`;
+
+  if (product.weightGrams !== undefined) {
+    return `${product.weightGrams} g`;
   }
+
+  return "";
+}
+
+function formatProductDetails(product: Product): string {
+  const packaging = product.packaging
+    ? t(`shop.packaging.${product.packaging}`)
+    : "";
+
+  const size = formatProductSize(product);
+
+  return [packaging, size].filter(Boolean).join(" — ");
+}
   const [cart, setCart] = useState<Record<string, number>>(() => {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
@@ -75,23 +109,38 @@ export default function ProductsSection() {
     0,
   );
 
+  const filteredProducts =
+  activeCategory === "all"
+    ? products
+    : products.filter(
+        (product) => product.category === activeCategory
+      );
+
   return (
     <ProductsContainer id="prodotti" aria-labelledby="products-title">
       <h2 id="products-title">{t("shop.productsTitle")}</h2>
       <p>{t("shop.demoNotice")}</p>
 
+      <div>
+  {categories.map((category) => (
+    <button
+      key={category}
+      type="button"
+      aria-pressed={activeCategory === category}
+      onClick={() => setActiveCategory(category)}
+    >
+      {t(`shop.categories.${category}`)}
+    </button>
+  ))}
+</div>
+
       <ProductList>
-        {products.map((product) => (
+        {filteredProducts.map((product) => (
           <ProductCard key={product.id}>
             <ProductImage src={oliveImage} alt="" loading="lazy" />
            <h3>{getProductName(product)}</h3>
 
-<p>
-  {product.packaging && (
-    <>{t(`shop.packaging.${product.packaging}`)} — </>
-  )}
-  {formatVolume(product.volumeMl)}
-</p>
+<p>{formatProductDetails(product)}</p>
 
 <p>{formatPrice.format(product.priceCents / 100)}</p>
 
@@ -115,15 +164,14 @@ export default function ProductsSection() {
             <ul>
               {cartProducts.map((product) => (
                 <li key={product.id}>
-             {getProductName(product)} —{" "}
-{product.packaging &&
-  `${t(`shop.packaging.${product.packaging}`)} — `}
-{formatVolume(product.volumeMl)} × {cart[product.id]}
+           {[getProductName(product), formatProductDetails(product)]
+  .filter(Boolean)
+  .join(" — ")} × {cart[product.id]}
                   <CartActions>
                     <button
                       type="button"
                       aria-label={t("shop.decreaseQuantity", {
-                        product: `${getProductName(product)}, ${formatVolume(product.volumeMl)}`,
+                        product: `${getProductName(product)}, ${formatProductDetails(product)}`,
                       })}
                       onClick={() => removeFromCart(product.id)}
                     >
@@ -132,7 +180,7 @@ export default function ProductsSection() {
                     <button
                       type="button"
                       aria-label={t("shop.increaseQuantity", {
-                        product: `${getProductName(product)}, ${formatVolume(product.volumeMl)}`,
+                        product: `${getProductName(product)}, ${formatProductDetails(product)}`,
                       })}
                       onClick={() => addToCart(product.id)}
                     >

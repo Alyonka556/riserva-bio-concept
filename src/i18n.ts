@@ -50,12 +50,22 @@ i18n.use(initReactI18next).init({
           oliveOilName: "Olio extravergine di oliva biologico",
           demoNotice:
             "Catalogo dimostrativo. I prezzi sono di esempio e non è possibile effettuare ordini.",
+            oliveCreamName: "Crema di olive bio",
+artichokeCreamName: "Crema di carciofi bio",
+artichokesName: "Carciofini sott’olio bio",
+giftBoxName: "Box olio bio ed antipasti",
             packaging: {
   bottle: "Bottiglia",
   can: "Lattina",
   "bag-in-box": "Bag in box",
   jar: "Vasetto",
   box: "Confezione",
+},
+categories: {
+  all: "Tutti",
+  oil: "Olio",
+  appetizers: "Antipasti",
+  "gift-sets": "Confezioni regalo",
 },
         },
         oil: {
@@ -159,12 +169,22 @@ i18n.use(initReactI18next).init({
           oliveOilName: "Organic extra virgin olive oil",
           demoNotice:
             "	Demo catalog. Prices are for illustration only, and orders cannot be placed.",
+            oliveCreamName: "Organic olive spread",
+artichokeCreamName: "Organic artichoke spread",
+artichokesName: "Organic artichokes in oil",
+giftBoxName: "Organic olive oil and appetizers gift box",
             packaging: {
   bottle: "Bottle",
   can: "Tin",
   "bag-in-box": "Bag-in-box",
   jar: "Jar",
   box: "Gift box",
+},
+categories: {
+  all: "All",
+  oil: "Olive oil",
+  appetizers: "Appetizers",
+  "gift-sets": "Gift sets",
 },
         },
         oil: {
@@ -269,12 +289,22 @@ i18n.use(initReactI18next).init({
           productNames: { "olive-oil-500": "Natives Bio-Olivenöl extra" },
           demoNotice:
             "	Demo-Katalog. Die Preise dienen als Beispiele. Bestellungen sind nicht möglich.",
+            oliveCreamName: "Bio-Olivencreme",
+artichokeCreamName: "Bio-Artischockencreme",
+artichokesName: "Bio-Artischocken in Öl",
+giftBoxName: "Geschenkbox mit Bio-Olivenöl und Antipasti",
             packaging: {
   bottle: "Flasche",
   can: "Kanister",
   "bag-in-box": "Bag-in-Box",
   jar: "Glas",
   box: "Geschenkbox",
+},
+categories: {
+  all: "Alle",
+  oil: "Olivenöl",
+  appetizers: "Antipasti",
+  "gift-sets": "Geschenksets",
 },
         },
 
@@ -384,12 +414,22 @@ i18n.use(initReactI18next).init({
           oliveOilName: "Huile d’olive extra vierge biologique",
           demoNotice:
             "	Catalogue de démonstration. Les prix sont indicatifs et aucune commande ne peut être passée.",
+            oliveCreamName: "Crème d’olives bio",
+artichokeCreamName: "Crème d’artichauts bio",
+artichokesName: "Artichauts bio à l’huile",
+giftBoxName: "Coffret d’huile d’olive bio et d’antipasti",
             packaging: {
   bottle: "Bouteille",
   can: "Bidon",
   "bag-in-box": "Bag-in-box",
   jar: "Bocal",
   box: "Coffret",
+},
+categories: {
+  all: "Tous",
+  oil: "Huile d’olive",
+  appetizers: "Apéritifs",
+  "gift-sets": "Coffrets cadeaux",
 },
         },
 
