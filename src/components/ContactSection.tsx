@@ -36,7 +36,7 @@ function ContactSection() {
             <ContactLabel>{t("contact.location")}</ContactLabel>
 
             <ContactAddress>
-              Strada Le Carceri 2, 01017 Tuscania (VT)
+             Strada della Peschiera 2, 01017 Tuscania (VT), Italy
             </ContactAddress>
           </ContactItem>
 
