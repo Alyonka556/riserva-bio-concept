@@ -1,14 +1,17 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigationType } from "react-router-dom";
 
 function ScrollToHash() {
-  const { hash } = useLocation();
+  const { hash, pathname } = useLocation();
+const navigationType = useNavigationType();
 
   useEffect(() => {
-    if (!hash) {
-      window.scrollTo(0, 0);
-      return;
-    }
+   if (!hash) {
+  if (navigationType !== "POP") {
+    window.scrollTo(0, 0);
+  }
+  return;
+}
 
     const element = document.querySelector(hash);
 
@@ -18,7 +21,7 @@ function ScrollToHash() {
         block: "start",
       });
     }
-  }, [hash]);
+}, [hash, pathname, navigationType]);
 
   return null;
 }
