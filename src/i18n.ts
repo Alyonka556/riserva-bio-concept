@@ -50,6 +50,13 @@ i18n.use(initReactI18next).init({
           oliveOilName: "Olio extravergine di oliva biologico",
           demoNotice:
             "Catalogo dimostrativo. I prezzi sono di esempio e non è possibile effettuare ordini.",
+            packaging: {
+  bottle: "Bottiglia",
+  can: "Lattina",
+  "bag-in-box": "Bag in box",
+  jar: "Vasetto",
+  box: "Confezione",
+},
         },
         oil: {
           title: "Il nostro olio",
@@ -77,7 +84,7 @@ i18n.use(initReactI18next).init({
           title: "La nostra azienda",
           text: "La Riserva Bio nasce a Tuscania, nel cuore della Tuscia, dalla passione per la terra e per la produzione di olio extra vergine di oliva biologico.",
         },
-        territory: {
+        territory: { 
           title: "Il territorio",
           text: "Nel cuore della Tuscia, il territorio di Tuscania offre un ambiente ideale per la coltivazione degli ulivi e la produzione di olio extra vergine di oliva biologico.",
         },
@@ -152,6 +159,13 @@ i18n.use(initReactI18next).init({
           oliveOilName: "Organic extra virgin olive oil",
           demoNotice:
             "	Demo catalog. Prices are for illustration only, and orders cannot be placed.",
+            packaging: {
+  bottle: "Bottle",
+  can: "Tin",
+  "bag-in-box": "Bag-in-box",
+  jar: "Jar",
+  box: "Gift box",
+},
         },
         oil: {
           title: "Our olive oil",
@@ -255,6 +269,13 @@ i18n.use(initReactI18next).init({
           productNames: { "olive-oil-500": "Natives Bio-Olivenöl extra" },
           demoNotice:
             "	Demo-Katalog. Die Preise dienen als Beispiele. Bestellungen sind nicht möglich.",
+            packaging: {
+  bottle: "Flasche",
+  can: "Kanister",
+  "bag-in-box": "Bag-in-Box",
+  jar: "Glas",
+  box: "Geschenkbox",
+},
         },
 
         oil: {
@@ -363,6 +384,13 @@ i18n.use(initReactI18next).init({
           oliveOilName: "Huile d’olive extra vierge biologique",
           demoNotice:
             "	Catalogue de démonstration. Les prix sont indicatifs et aucune commande ne peut être passée.",
+            packaging: {
+  bottle: "Bouteille",
+  can: "Bidon",
+  "bag-in-box": "Bag-in-box",
+  jar: "Bocal",
+  box: "Coffret",
+},
         },
 
         oil: {

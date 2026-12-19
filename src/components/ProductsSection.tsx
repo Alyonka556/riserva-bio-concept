@@ -84,9 +84,16 @@ export default function ProductsSection() {
         {products.map((product) => (
           <ProductCard key={product.id}>
             <ProductImage src={oliveImage} alt="" loading="lazy" />
-            <h3>{getProductName(product)}</h3>
-            <p>{formatVolume(product.volumeMl)}</p>
-            <p>{formatPrice.format(product.priceCents / 100)}</p>
+           <h3>{getProductName(product)}</h3>
+
+<p>
+  {product.packaging && (
+    <>{t(`shop.packaging.${product.packaging}`)} — </>
+  )}
+  {formatVolume(product.volumeMl)}
+</p>
+
+<p>{formatPrice.format(product.priceCents / 100)}</p>
 
             <button type="button" onClick={() => addToCart(product.id)}>
               {t("shop.addToCart")}
@@ -108,8 +115,10 @@ export default function ProductsSection() {
             <ul>
               {cartProducts.map((product) => (
                 <li key={product.id}>
-                  {getProductName(product)} — {formatVolume(product.volumeMl)} ×{" "}
-                  {cart[product.id]}
+             {getProductName(product)} —{" "}
+{product.packaging &&
+  `${t(`shop.packaging.${product.packaging}`)} — `}
+{formatVolume(product.volumeMl)} × {cart[product.id]}
                   <CartActions>
                     <button
                       type="button"
