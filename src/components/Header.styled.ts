@@ -2,7 +2,9 @@ import { Link } from "react-router-dom";
 import styled from "styled-components";
 
 export const HeaderContainer = styled.header`
-  position: relative;
+position: sticky;
+top: 0;
+z-index: 1000;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -151,4 +153,57 @@ export const LanguageButton = styled.button<{ $active: boolean }>`
     outline-offset: 2px;
     border-radius: 2px;
   }
+`;
+
+export const HeaderActions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 101;
+
+  @media (max-width: 480px) {
+    gap: 6px;
+  }
+`;
+
+export const CartLink = styled(Link)`
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 24px;
+  color: #435333;
+  text-decoration: none;
+  border-radius: 8px;
+
+  &:hover {
+    background-color: #e8ecdf;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #667a46;
+    outline-offset: 3px;
+  }
+`;
+
+export const CartBadge = styled.span`
+  position: absolute;
+  top: 0;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background-color: #556b2f;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  box-sizing: border-box;
 `;

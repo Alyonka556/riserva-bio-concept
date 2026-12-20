@@ -15,6 +15,7 @@ export const ProductCard = styled.li`
     margin: 0 0 10px;
     font-size: 18px;
     line-height: 1.4;
+    min-height: 2.8em;
     color: #39462b;
     overflow-wrap: anywhere;
   }
@@ -170,7 +171,8 @@ export const CategoryButton = styled.button`
 
 export const AddToCartButton = styled.button`
   width: 100%;
-  margin-top: auto;
+ margin-top: 0;
+min-height: 48px;
   padding: 12px 16px;
   border: none;
   border-radius: 8px;
@@ -190,9 +192,8 @@ export const AddToCartButton = styled.button`
     outline-offset: 3px;
   }
 `;
-
 export const ProductPrice = styled.p`
-  margin: 12px 0 16px;
+  margin: auto 0 16px;
   color: #435333;
   font-size: 22px;
   font-weight: 700;

@@ -9,6 +9,7 @@ import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 import ScrollToHash from "./components/ScrollToHash";
+import CartProvider from "./context/CartProvider";
 
 const RiconoscimentiPage = lazy(() => import("./pages/RiconoscimentiPage"));
 
@@ -19,8 +20,8 @@ function App() {
     !matchPath("/", location.pathname) &&
     !matchPath("/riconoscimenti", location.pathname);
   return (
-    <>
-      <PageMeta />
+<CartProvider>
+        <PageMeta />
       <ScrollToHash />
       {!isNotFound && <Header />}
 
@@ -33,7 +34,7 @@ function App() {
       </Suspense>
 
       {!isNotFound && <Footer />}
-    </>
+</CartProvider>
   );
 }
 
