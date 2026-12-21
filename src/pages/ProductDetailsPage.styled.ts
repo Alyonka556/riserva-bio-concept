@@ -83,3 +83,45 @@ export const StockStatus = styled.p<{ $inStock: boolean }>`
   color: ${({ $inStock }) =>
     $inStock ? "#556b2f" : "#b42318"};
 `;
+
+export const QuantitySelector = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+`;
+
+export const QuantityButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d5dacd;
+  border-radius: 8px;
+  background-color: #f5f6f1;
+  color: #435333;
+  font-size: 20px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: #e5e9dd;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #687d45;
+    outline-offset: 3px;
+  }
+`;
+
+export const QuantityValue = styled.span`
+  min-width: 24px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+`;

@@ -4,7 +4,7 @@ export type Cart = Record<string, number>;
 
 export type CartContextValue = {
   cart: Cart;
-  addToCart: (productId: string) => void;
+addToCart: (productId: string, quantity?: number) => void;
   removeFromCart: (
     productId: string,
     removeAll?: boolean

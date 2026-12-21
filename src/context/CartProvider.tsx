@@ -27,18 +27,23 @@ export default function CartProvider({
     );
   }, [cart]);
 
-  function addToCart(productId: string) {
+  function addToCart(productId: string, quantity = 1) {
     const product = products.find(
       (item) => item.id === productId
     );
 
-    if (!product || product.inStock === false) {
+    if (
+      !product ||
+      product.inStock === false ||
+      !Number.isSafeInteger(quantity) ||
+      quantity < 1
+    ) {
       return;
     }
 
     setCart((previousCart) => ({
       ...previousCart,
-      [productId]: (previousCart[productId] ?? 0) + 1,
+      [productId]: (previousCart[productId] ?? 0) + quantity,
     }));
   }
 

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -20,12 +21,16 @@ import {
     DetailsTitle,
     DetailsPrice,
     StockStatus,
+    QuantitySelector,
+    QuantityButton,
+    QuantityValue,
 } from "./ProductDetailsPage.styled";
 
 export default function ProductDetailsPage() {
     const { id } = useParams<{ id: string }>();
     const { t, i18n } = useTranslation();
     const { cart, addToCart } = useCart();
+    const [quantity, setQuantity] = useState(1);
 
     const product = products.find((item) => item.id === id);
 
@@ -39,13 +44,19 @@ export default function ProductDetailsPage() {
         defaultValue: product.name,
     });
 
-    const price = new Intl.NumberFormat(
+    const formatPrice = new Intl.NumberFormat(
         i18n.resolvedLanguage || "it",
         {
             style: "currency",
             currency: "EUR",
         }
-    ).format(product.priceCents / 100);
+    );
+
+    const price = formatPrice.format(product.priceCents / 100);
+
+    const totalPrice = formatPrice.format(
+        (product.priceCents * quantity) / 100
+    );
 
     return (
         <DetailsContainer>
@@ -87,12 +98,47 @@ export default function ProductDetailsPage() {
                         {t(isInStock ? "shop.inStock" : "shop.outOfStock")}
                     </StockStatus>
 
+                    <QuantitySelector>
+                        <QuantityButton
+                            type="button"
+                            disabled={!isInStock || quantity <= 1}
+                            onClick={() =>
+                                setQuantity((previous) => Math.max(1, previous - 1))
+                            }
+                            aria-label={t("shop.decreaseQuantity", { product: name })}
+                        >
+                            −
+                        </QuantityButton>
+
+                        <QuantityValue aria-live="polite">
+                            {quantity}
+                        </QuantityValue>
+
+                        <QuantityButton
+                            type="button"
+                            disabled={!isInStock || quantity >= 99}
+                            onClick={() =>
+                                setQuantity((previous) => Math.min(99, previous + 1))
+                            }
+                            aria-label={t("shop.increaseQuantity", { product: name })}
+                        >
+                            +
+                        </QuantityButton>
+                    </QuantitySelector>
+                    {isInStock && (
+                        <DetailsPrice aria-live="polite">
+                            {t("shop.total")}: {totalPrice}
+                        </DetailsPrice>
+                    )}
                     <AddToCartButton
                         type="button"
                         disabled={!isInStock}
-                        onClick={() => addToCart(product.id)}
+                        onClick={() => {
+                            addToCart(product.id, quantity);
+                            setQuantity(1);
+                        }}
                     >
-                        {t("shop.addToCart")}
+                        {t(isInStock ? "shop.addToCart" : "shop.outOfStock")}
                     </AddToCartButton>
 
                     <p>
