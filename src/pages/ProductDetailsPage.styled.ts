@@ -1,0 +1,77 @@
+import styled from "styled-components";
+import { Link } from "react-router-dom";
+
+export const DetailsContainer = styled.main`
+  padding: 48px;
+  flex: 1;
+
+  @media (max-width: 768px) {
+    padding: 24px 20px;
+  }
+`;
+
+export const BackLink = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+  color: #435333;
+  font-size: 15px;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #687d45;
+    outline-offset: 4px;
+  }
+`;
+
+export const DetailsLayout = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 48px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+`;
+
+export const DetailsImage = styled.img`
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background-color: #fff;
+  border-radius: 12px;
+`;
+
+export const DetailsContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+`;
+
+export const DetailsTitle = styled.h1`
+  margin: 0;
+  color: #39462b;
+  font-size: 32px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+
+  @media (max-width: 768px) {
+    font-size: 26px;
+  }
+`;
+
+export const DetailsPrice = styled.p`
+  font-size: 28px;
+  font-weight: 700;
+  color: #435333;
+`;

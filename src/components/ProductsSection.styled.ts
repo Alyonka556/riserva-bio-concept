@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { Link } from "react-router-dom";
 
 export const ProductCard = styled.li`
   list-style: none;
@@ -302,5 +303,22 @@ export const ClearCartButton = styled.button`
 
   @media (max-width: 540px) {
     width: 100%;
+  }
+`;
+
+export const ProductLink = styled(Link)`
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+
+  &:hover h3 {
+    color: #687d45;
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #687d45;
+    outline-offset: 4px;
   }
 `;

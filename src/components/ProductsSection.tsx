@@ -4,8 +4,9 @@ import { products, type Product, type ProductCategory } from "../data/products";
 
 import { useTranslation } from "react-i18next";
 import { Trash2 } from "lucide-react";
+import { getProductImage } from "../utils/productImages";
+import { formatProductSize } from "../utils/productFormatters";
 
-import oliveImage from "../assets/hero-olive-480.webp";
 import {
   CartActions,
   CartTotal,
@@ -26,6 +27,7 @@ import {
   CartQuantity,
   CartLineTotal,
   ClearCartButton,
+  ProductLink,
 } from "./ProductsSection.styled";
 
 const categories: (ProductCategory | "all")[] = [
@@ -35,24 +37,6 @@ const categories: (ProductCategory | "all")[] = [
   "gift-sets",
 ];
 
-const productImages = import.meta.glob<string>(
-  "../assets/products/*.webp",
-  {
-    eager: true,
-    query: "?url",
-    import: "default",
-  }
-);
-
-function getProductImage(productId: string, width: number): string {
-  const fileName = productId.replace(/-/g, "_");
-
-  return (
-    productImages[
-    `../assets/products/${fileName}_${width}.webp`
-    ] || oliveImage
-  );
-}
 
 export default function ProductsSection() {
   const { t, i18n } = useTranslation();
@@ -72,23 +56,7 @@ export default function ProductsSection() {
       defaultValue: product.name,
     });
   }
-  function formatVolume(volumeMl: number): string {
-    return volumeMl >= 1000
-      ? `${volumeMl / 1000} L`
-      : `${volumeMl} ml`;
-  }
 
-  function formatProductSize(product: Product): string {
-    if (product.volumeMl !== undefined) {
-      return formatVolume(product.volumeMl);
-    }
-
-    if (product.weightGrams !== undefined) {
-      return `${product.weightGrams} g`;
-    }
-
-    return "";
-  }
 
   function formatProductDetails(product: Product): string {
     const packaging = product.packaging
@@ -140,6 +108,7 @@ export default function ProductsSection() {
       <ProductList>
         {filteredProducts.map((product) => (
           <ProductCard key={product.id}>
+            <ProductLink to={`/products/${product.id}`}>
             <ProductImage
               src={getProductImage(product.id, 480)}
               srcSet={`${getProductImage(product.id, 480)} 480w,
@@ -153,6 +122,7 @@ export default function ProductsSection() {
               decoding="async"
             />
             <h3>{getProductName(product)}</h3>
+            </ProductLink>
 
             <p>{formatProductDetails(product)}</p>
 
