@@ -2,17 +2,20 @@ import { Link } from "react-router-dom";
 import styled from "styled-components";
 
 export const HeaderContainer = styled.header`
-  position: relative;
+position: sticky;
+top: 0;
+z-index: 1000;
+ flex-shrink:0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 32px;
-  padding: 24px 48px;
+    gap: 16px;
+  padding: 24px;
   background-color: #faf8f2;
 
   @media screen and (max-width: 480px) {
     padding: 20px 24px;
-    gap: 16px;
+
   }
 `;
 
@@ -31,19 +34,19 @@ export const MenuOverlay = styled.div`
 export const Navigation = styled.nav<{ $isOpen: boolean }>`
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   background-color: #faf8f2;
 
   @media screen and (max-width: 1024px) {
     display: ${({ $isOpen }) => ($isOpen ? "flex" : "none")};
 
     flex-direction: column;
-    gap: 10px;
     position: absolute;
     top: 100%;
     left: 0;
     z-index: 100;
     width: 100%;
+    box-sizing: border-box;
     padding: 12px 24px 16px;
 
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
@@ -55,7 +58,7 @@ export const Logo = styled(Link)`
   align-items: center;
   gap: 4px;
   white-space: nowrap;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 600;
   text-decoration: none;
   color: #1f2d1f;
@@ -77,7 +80,7 @@ export const LogoImage = styled.img`
 `;
 
 export const NavLink = styled.a`
-  font-size: 16px;
+  font-size: 14px;
   text-decoration: none;
   color: #333;
 
@@ -93,7 +96,7 @@ export const NavLink = styled.a`
 `;
 
 export const RouterNavLink = styled(Link)`
-  font-size: 16px;
+  font-size: 14px;
   text-decoration: none;
   color: #333;
   white-space: nowrap;
@@ -115,8 +118,11 @@ export const MenuButton = styled.button`
   color: #1f2d1f;
 
   @media screen and (max-width: 1024px) {
-    display: block;
-    font-size: 28px;
+  display: flex;
+align-items: center;
+justify-content: center;
+min-width: 44px;
+min-height: 44px;
     cursor: pointer;
   }
 
@@ -151,4 +157,57 @@ export const LanguageButton = styled.button<{ $active: boolean }>`
     outline-offset: 2px;
     border-radius: 2px;
   }
+`;
+
+export const HeaderActions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 101;
+
+  @media (max-width: 480px) {
+    gap: 6px;
+  }
+`;
+
+export const CartLink = styled(Link)`
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 22px;
+  color: #435333;
+  text-decoration: none;
+  border-radius: 8px;
+
+  &:hover {
+    background-color: #e8ecdf;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #667a46;
+    outline-offset: 3px;
+  }
+`;
+
+export const CartBadge = styled.span`
+  position: absolute;
+  top: 0;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background-color: #556b2f;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  box-sizing: border-box;
 `;

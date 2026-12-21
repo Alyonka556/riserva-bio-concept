@@ -1,66 +1,74 @@
-import { useEffect, useState } from "react";
-import { products } from "../data/products";
+import { useState } from "react";
+import { useCart } from "../context/cartContext";
+import { products, type Product, type ProductCategory } from "../data/products";
 
 import { useTranslation } from "react-i18next";
+import { Trash2 } from "lucide-react";
+import { getProductImage } from "../utils/productImages";
+import { formatProductSize } from "../utils/productFormatters";
 
-import oliveImage from "../assets/hero-olive-480.webp";
 import {
   CartActions,
+  CartTotal,
   ProductCard,
   ProductImage,
   ProductList,
   ProductsContainer,
   CartPanel,
+  CategoryFilters,
+  CategoryButton,
+  AddToCartButton,
+  ProductPrice,
+  ProductQuantity,
+  CartList,
+  CartItem,
+  CartImage,
+  CartItemContent,
+  CartQuantity,
+  CartLineTotal,
+  ClearCartButton,
+  ProductLink,
 } from "./ProductsSection.styled";
 
-const CART_STORAGE_KEY = "riserva-bio-cart";
+const categories: (ProductCategory | "all")[] = [
+  "all",
+  "oil",
+  "appetizers",
+  "gift-sets",
+];
+
 
 export default function ProductsSection() {
   const { t, i18n } = useTranslation();
-  function getProductName(product: (typeof products)[number]) {
-    return t("shop.oliveOilName", {
+
+  const {
+    cart,
+    addToCart,
+    removeFromCart,
+    clearCart,
+    totalCents,
+  } = useCart();
+
+  const [activeCategory, setActiveCategory] =
+    useState<ProductCategory | "all">("all");
+  function getProductName(product: Product): string {
+    return t(product.nameKey, {
       defaultValue: product.name,
     });
   }
-  function formatVolume(volumeMl: number) {
-    return volumeMl === 1000 ? "1 L" : `${volumeMl} ml`;
+
+
+  function formatProductDetails(product: Product): string {
+    const packaging = product.packaging
+      ? t(`shop.packaging.${product.packaging}`)
+      : "";
+
+    const size = formatProductSize(product);
+
+    return [packaging, size].filter(Boolean).join(" — ");
   }
-  const [cart, setCart] = useState<Record<string, number>>(() => {
-    try {
-      const saved = localStorage.getItem(CART_STORAGE_KEY);
-      return saved ? (JSON.parse(saved) ?? {}) : {};
-    } catch {
-      return {};
-    }
-  });
 
-  useEffect(() => {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-  }, [cart]);
 
-  function addToCart(productId: string) {
-    setCart((previousCart) => ({
-      ...previousCart,
-      [productId]: (previousCart[productId] ?? 0) + 1,
-    }));
-  }
-  function removeFromCart(productId: string, removeAll = false) {
-    setCart((previousCart) => {
-      const quantity = previousCart[productId] ?? 0;
-
-      if (quantity === 0) return previousCart;
-
-      const nextCart = { ...previousCart };
-
-      if (removeAll || quantity === 1) {
-        delete nextCart[productId];
-      } else {
-        nextCart[productId] = quantity - 1;
-      }
-
-      return nextCart;
-    });
-  }
   const formatPrice = new Intl.NumberFormat(i18n.resolvedLanguage || "it", {
     style: "currency",
     currency: "EUR",
@@ -70,78 +78,167 @@ export default function ProductsSection() {
     (product) => (cart[product.id] ?? 0) > 0,
   );
 
-  const totalCents = cartProducts.reduce(
-    (total, product) => total + product.priceCents * (cart[product.id] ?? 0),
-    0,
-  );
+  const filteredProducts =
+    activeCategory === "all"
+      ? products
+      : products.filter(
+        (product) => product.category === activeCategory
+      );
 
   return (
     <ProductsContainer id="prodotti" aria-labelledby="products-title">
       <h2 id="products-title">{t("shop.productsTitle")}</h2>
       <p>{t("shop.demoNotice")}</p>
 
+
+      <CategoryFilters>
+        {categories.map((category) => (
+          <CategoryButton
+            key={category}
+            type="button"
+            aria-pressed={activeCategory === category}
+            onClick={() => setActiveCategory(category)}
+          >
+            {t(`shop.categories.${category}`)}
+          </CategoryButton>
+        ))}
+      </CategoryFilters>
+
+
       <ProductList>
-        {products.map((product) => (
+        {filteredProducts.map((product) => (
           <ProductCard key={product.id}>
-            <ProductImage src={oliveImage} alt="" loading="lazy" />
-            <h3>{getProductName(product)}</h3>
-            <p>{formatVolume(product.volumeMl)}</p>
-            <p>{formatPrice.format(product.priceCents / 100)}</p>
+            <ProductLink to={`/products/${product.id}`}>
+              <ProductImage
+                src={getProductImage(product.id, 480)}
+                srcSet={`${getProductImage(product.id, 480)} 480w,
+           ${getProductImage(product.id, 768)} 768w`}
+                sizes="(max-width: 540px) 100vw,
+         (max-width: 900px) 50vw,
+         (max-width: 1200px) 33vw,
+         25vw"
+                alt={`${getProductName(product)} — ${formatProductDetails(product)}`}
+                loading="lazy"
+                decoding="async"
+              />
+              <h3>{getProductName(product)}</h3>
+            </ProductLink>
 
-            <button type="button" onClick={() => addToCart(product.id)}>
-              {t("shop.addToCart")}
-            </button>
+            <p>{formatProductDetails(product)}</p>
 
-            <p>
+            <ProductPrice>
+              {formatPrice.format(product.priceCents / 100)}
+            </ProductPrice>
+
+            <AddToCartButton
+              type="button"
+              disabled={product.inStock === false}
+              onClick={() => addToCart(product.id)}
+            >
+              {t(
+                product.inStock === false
+                  ? "shop.outOfStock"
+                  : "shop.addToCart"
+              )}
+            </AddToCartButton>
+
+            <ProductQuantity>
               {t("shop.inCart")}: {cart[product.id] ?? 0}
-            </p>
+            </ProductQuantity>
           </ProductCard>
         ))}
       </ProductList>
-      <CartPanel aria-labelledby="cart-title">
+      <CartPanel id="carrello" aria-labelledby="cart-title">
         <h2 id="cart-title">{t("shop.cartTitle")}</h2>
 
         {cartProducts.length === 0 ? (
           <p>{t("shop.emptyCart")}</p>
         ) : (
           <>
-            <ul>
+            <CartList>
               {cartProducts.map((product) => (
-                <li key={product.id}>
-                  {getProductName(product)} — {formatVolume(product.volumeMl)} ×{" "}
-                  {cart[product.id]}
-                  <CartActions>
-                    <button
-                      type="button"
-                      aria-label={t("shop.decreaseQuantity", {
-                        product: `${getProductName(product)}, ${formatVolume(product.volumeMl)}`,
-                      })}
-                      onClick={() => removeFromCart(product.id)}
-                    >
-                      −
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={t("shop.increaseQuantity", {
-                        product: `${getProductName(product)}, ${formatVolume(product.volumeMl)}`,
-                      })}
-                      onClick={() => addToCart(product.id)}
-                    >
-                      +
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => removeFromCart(product.id, true)}
-                    >
-                      {t("shop.remove")}
-                    </button>
-                  </CartActions>
-                </li>
+                <CartItem key={product.id}>
+                  <CartImage
+                    src={getProductImage(product.id, 480)}
+                    alt=""
+                    loading="lazy"
+                  />
+
+                  <CartItemContent>
+                    <h3>{getProductName(product)}</h3>
+
+                    <p>{formatProductDetails(product)}</p>
+
+                    <p>
+                      {formatPrice.format(product.priceCents / 100)}
+                      {" × "}
+                      {cart[product.id]}
+                    </p>
+
+                    <CartActions>
+                      <button
+                        type="button"
+                        aria-label={t("shop.decreaseQuantity", {
+                          product: `${getProductName(product)}, ${formatProductDetails(product)}`,
+                        })}
+                        onClick={() => removeFromCart(product.id)}
+                      >
+                        −
+                      </button>
+
+                      <CartQuantity>
+                        {cart[product.id]}
+                      </CartQuantity>
+
+                      <button
+                        type="button"
+                        aria-label={t("shop.increaseQuantity", {
+                          product: `${getProductName(product)}, ${formatProductDetails(product)}`,
+                        })}
+                        onClick={() => addToCart(product.id)}
+                      >
+                        +
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => removeFromCart(product.id, true)}
+                      >
+                        {t("shop.remove")}
+                      </button>
+                    </CartActions>
+
+                    <CartLineTotal>
+                      {formatPrice.format(
+                        (product.priceCents * (cart[product.id] ?? 0)) / 100
+                      )}
+                    </CartLineTotal>
+                  </CartItemContent>
+                </CartItem>
               ))}
-            </ul>
-            <p>
-              {t("shop.total")}: {formatPrice.format(totalCents / 100)}
-            </p>
+            </CartList>
+            <CartTotal>
+              <span>{t("shop.total")}</span>
+              <strong>{formatPrice.format(totalCents / 100)}</strong>
+            </CartTotal>
+            <ClearCartButton
+              type="button"
+              onClick={() => {
+                if (window.confirm(t("shop.confirmClearCart"))) {
+                  clearCart();
+
+                  requestAnimationFrame(() => {
+                    document.getElementById("carrello")?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "start",
+                    });
+                  });
+                }
+              }}
+            >
+              <Trash2 size={18} aria-hidden="true" />
+              {t("shop.clearCart")}
+            </ClearCartButton>
           </>
         )}
       </CartPanel>

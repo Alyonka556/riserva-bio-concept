@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useCart } from "../context/cartContext";
+import { ShoppingCart, Menu, X } from "lucide-react";
 
 import {
   HeaderContainer,
@@ -11,9 +13,13 @@ import {
   LanguageSwitcher,
   LanguageButton,
   RouterNavLink,
+  HeaderActions,
+CartLink,
+CartBadge,
 } from "./Header.styled";
 
 function Header() {
+  const { totalQuantity } = useCart();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -108,16 +114,40 @@ function Header() {
         </RouterNavLink>
       </Navigation>
 
-      <MenuButton
-        ref={menuButtonRef}
-        type="button"
-        aria-label={t(isMenuOpen ? "nav.closeMenu" : "nav.openMenu")}
-        aria-expanded={isMenuOpen}
-        aria-controls="main-navigation"
-        onClick={() => setIsMenuOpen((previous) => !previous)}
-      >
-        ☰
-      </MenuButton>
+      <HeaderActions>
+  <CartLink
+    to="/#carrello"
+    aria-label={`${t("shop.cartTitle")}: ${totalQuantity}`}
+    onClick={() => setIsMenuOpen(false)}
+  >
+    <ShoppingCart
+  size={26}
+  strokeWidth={1.8}
+  aria-hidden="true"
+/>
+
+    {totalQuantity > 0 && (
+      <CartBadge aria-hidden="true">
+        {totalQuantity}
+      </CartBadge>
+    )}
+  </CartLink>
+
+  <MenuButton
+    ref={menuButtonRef}
+    type="button"
+    aria-label={t(isMenuOpen ? "nav.closeMenu" : "nav.openMenu")}
+    aria-expanded={isMenuOpen}
+    aria-controls="main-navigation"
+    onClick={() => setIsMenuOpen((previous) => !previous)}
+  >
+    {isMenuOpen ? (
+  <X size={28} strokeWidth={1.8} aria-hidden="true" />
+) : (
+  <Menu size={28} strokeWidth={1.8} aria-hidden="true" />
+)}
+  </MenuButton>
+</HeaderActions>
     </HeaderContainer>
   );
 }

@@ -1,18 +1,51 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { matchPath, useLocation } from "react-router-dom";
+import { products } from "../data/products";
+import { formatProductSize } from "../utils/productFormatters";
 
 function PageMeta() {
   const { pathname } = useLocation();
   const { t, i18n } = useTranslation();
+  const productMatch = matchPath("/products/:id", pathname);
+
+  const product = products.find(
+    (item) => item.id === productMatch?.params.id
+  );
+
   const page = matchPath("/", pathname)
     ? "home"
     : matchPath("/riconoscimenti", pathname)
       ? "awards"
-      : "notFound";
+      : product
+        ? "product"
+        : "notFound";
 
-  const title = t(`seo.${page}.title`);
-  const description = t(`seo.${page}.description`);
+  const productName = product
+    ? t(product.nameKey, { defaultValue: product.name })
+    : "";
+
+  const productDetails = product
+    ? [
+      product.packaging
+        ? t(`shop.packaging.${product.packaging}`)
+        : "",
+      formatProductSize(product),
+    ].filter(Boolean).join(" — ")
+    : "";
+
+  const productLabel = [productName, productDetails]
+    .filter(Boolean)
+    .join(" — ");
+
+  const title = product
+    ? `${productLabel} | La Riserva Bio`
+    : t(`seo.${page}.title`);
+
+  const description = product
+    ? `${t(product.descriptionKey)} ${t("shop.demoNotice")}`
+    : t(`seo.${page}.description`);
+
   const language = i18n.resolvedLanguage || "it";
 
   useEffect(() => {
