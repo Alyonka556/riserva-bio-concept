@@ -132,7 +132,9 @@ function ProductDetailsContent({ id }: { id?: string }) {
                     <StockStatus $inStock={isInStock}>
                         {t(isInStock ? "shop.inStock" : "shop.outOfStock")}
                     </StockStatus>
-
+                    <CartItemLabel>
+                        {t("shop.quantityToAdd")}
+                    </CartItemLabel>
                     <QuantitySelector>
                         <QuantityButton
                             type="button"
@@ -159,6 +161,7 @@ function ProductDetailsContent({ id }: { id?: string }) {
                         >
                             +
                         </QuantityButton>
+
                     </QuantitySelector>
                     {isInStock && (
                         <DetailsPrice aria-live="polite">
