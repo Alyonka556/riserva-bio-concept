@@ -242,3 +242,53 @@ export const RelatedProductsList = styled.ul`
     grid-template-columns: 1fr;
   }
 `;
+export const CartItemPanel = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #f0f3e9;
+  border: 1px solid #d9dfcf;
+  border-radius: 12px;
+`;
+
+export const CartItemControls = styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+`;
+
+export const CartItemLabel = styled.p`
+  margin: 0;
+  color: #435333;
+  font-weight: 600;
+`;
+
+export const CartItemRemoveButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 8px 12px;
+  border: 1px solid #d5dacd;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #435333;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    color: #b42318;
+    border-color: #b42318;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #687d45;
+    outline-offset: 3px;
+  }
+`;

@@ -8,7 +8,7 @@ import { getProductImage } from "../utils/productImages";
 import { formatProductSize } from "../utils/productFormatters";
 import NotFoundPage from "./NotFoundPage";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Trash2 } from "lucide-react";
 
 import {
     AddToCartButton,
@@ -36,6 +36,10 @@ import {
     CharacteristicRow,
     RelatedProductsSection,
     RelatedProductsList,
+    CartItemPanel,
+    CartItemControls,
+    CartItemLabel,
+    CartItemRemoveButton,
 } from "./ProductDetailsPage.styled";
 
 export default function ProductDetailsPage() {
@@ -46,7 +50,7 @@ export default function ProductDetailsPage() {
 
 function ProductDetailsContent({ id }: { id?: string }) {
     const { t, i18n } = useTranslation();
-    const { cart, addToCart } = useCart();
+    const { cart, addToCart, removeFromCart } = useCart();
     const [quantity, setQuantity] = useState(1);
 
     const product = products.find((item) => item.id === id);
@@ -56,6 +60,7 @@ function ProductDetailsContent({ id }: { id?: string }) {
     }
 
     const isInStock = product.inStock !== false;
+    const cartQuantity = cart[product.id] ?? 0;
 
     const relatedProducts = products
         .filter(
@@ -171,9 +176,56 @@ function ProductDetailsContent({ id }: { id?: string }) {
                         {t(isInStock ? "shop.addToCart" : "shop.outOfStock")}
                     </AddToCartButton>
 
-                    <p>
-                        {t("shop.inCart")}: {cart[product.id] ?? 0}
-                    </p>
+                    {cartQuantity > 0 && (
+                        <CartItemPanel>
+                            <CartItemLabel aria-live="polite">
+                                {t("shop.inCart")}: {cartQuantity}
+                            </CartItemLabel>
+
+                            <CartItemControls>
+                                <QuantityButton
+                                    type="button"
+                                    onClick={() => removeFromCart(product.id)}
+                                    aria-label={t("shop.decreaseQuantity", {
+                                        product: name,
+                                    })}
+                                >
+                                    −
+                                </QuantityButton>
+
+                                <QuantityValue>
+                                    {cartQuantity}
+                                </QuantityValue>
+
+                                <QuantityButton
+                                    type="button"
+                                    disabled={!isInStock}
+                                    onClick={() => addToCart(product.id)}
+                                    aria-label={t("shop.increaseQuantity", {
+                                        product: name,
+                                    })}
+                                >
+                                    +
+                                </QuantityButton>
+
+                                <CartItemRemoveButton
+                                    type="button"
+                                    onClick={() => removeFromCart(product.id, true)}
+                                    aria-label={`${t("shop.remove")}: ${name}`}
+                                >
+                                    <Trash2 size={16} aria-hidden="true" />
+                                    {t("shop.remove")}
+                                </CartItemRemoveButton>
+                            </CartItemControls>
+
+                            <CartItemLabel>
+                                {t("shop.total")}:{" "}
+                                {formatPrice.format(
+                                    (product.priceCents * cartQuantity) / 100
+                                )}
+                            </CartItemLabel>
+                        </CartItemPanel>
+                    )}
                 </DetailsContent>
             </DetailsLayout>
 
