@@ -184,9 +184,15 @@ min-height: 48px;
   cursor: pointer;
   transition: background-color 0.2s ease;
 
-  &:hover {
-    background-color: #4f6433;
-  }
+&:hover:not(:disabled) {
+  background-color: #4f6433;
+}
+
+&:disabled {
+  background-color: #e5e7e0;
+  color: #62685d;
+  cursor: not-allowed;
+}
 
   &:focus-visible {
     outline: 2px solid #687d45;

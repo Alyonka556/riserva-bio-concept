@@ -28,6 +28,14 @@ export default function CartProvider({
   }, [cart]);
 
   function addToCart(productId: string) {
+    const product = products.find(
+      (item) => item.id === productId
+    );
+
+    if (!product || product.inStock === false) {
+      return;
+    }
+
     setCart((previousCart) => ({
       ...previousCart,
       [productId]: (previousCart[productId] ?? 0) + 1,

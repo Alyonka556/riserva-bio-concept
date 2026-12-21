@@ -19,6 +19,7 @@ import {
     DetailsContent,
     DetailsTitle,
     DetailsPrice,
+    StockStatus,
 } from "./ProductDetailsPage.styled";
 
 export default function ProductDetailsPage() {
@@ -31,6 +32,8 @@ export default function ProductDetailsPage() {
     if (!product) {
         return <NotFoundPage />;
     }
+
+    const isInStock = product.inStock !== false;
 
     const name = t(product.nameKey, {
         defaultValue: product.name,
@@ -67,12 +70,26 @@ export default function ProductDetailsPage() {
                 <DetailsContent>
                     <DetailsTitle>{name}</DetailsTitle>
 
-                    <p>{formatProductSize(product)}</p>
+                    <p>
+                        {[
+                            product.packaging
+                                ? t(`shop.packaging.${product.packaging}`)
+                                : "",
+                            formatProductSize(product),
+                        ]
+                            .filter(Boolean)
+                            .join(" — ")}
+                    </p>
 
                     <DetailsPrice>{price}</DetailsPrice>
 
+                    <StockStatus $inStock={isInStock}>
+                        {t(isInStock ? "shop.inStock" : "shop.outOfStock")}
+                    </StockStatus>
+
                     <AddToCartButton
                         type="button"
+                        disabled={!isInStock}
                         onClick={() => addToCart(product.id)}
                     >
                         {t("shop.addToCart")}

@@ -75,3 +75,11 @@ export const DetailsPrice = styled.p`
   font-weight: 700;
   color: #435333;
 `;
+
+export const StockStatus = styled.p<{ $inStock: boolean }>`
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: ${({ $inStock }) =>
+    $inStock ? "#556b2f" : "#b42318"};
+`;

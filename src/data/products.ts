@@ -125,7 +125,7 @@ export const products: Product[] = [
   priceCents: 1120,
   category: "appetizers",
   packaging: "jar",
-  inStock: true,
+  inStock: false,
 },
 {
   id: "gift-box-01",

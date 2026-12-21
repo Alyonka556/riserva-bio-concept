@@ -109,19 +109,19 @@ export default function ProductsSection() {
         {filteredProducts.map((product) => (
           <ProductCard key={product.id}>
             <ProductLink to={`/products/${product.id}`}>
-            <ProductImage
-              src={getProductImage(product.id, 480)}
-              srcSet={`${getProductImage(product.id, 480)} 480w,
+              <ProductImage
+                src={getProductImage(product.id, 480)}
+                srcSet={`${getProductImage(product.id, 480)} 480w,
            ${getProductImage(product.id, 768)} 768w`}
-              sizes="(max-width: 540px) 100vw,
+                sizes="(max-width: 540px) 100vw,
          (max-width: 900px) 50vw,
          (max-width: 1200px) 33vw,
          25vw"
-              alt={`${getProductName(product)} — ${formatProductDetails(product)}`}
-              loading="lazy"
-              decoding="async"
-            />
-            <h3>{getProductName(product)}</h3>
+                alt={`${getProductName(product)} — ${formatProductDetails(product)}`}
+                loading="lazy"
+                decoding="async"
+              />
+              <h3>{getProductName(product)}</h3>
             </ProductLink>
 
             <p>{formatProductDetails(product)}</p>
@@ -132,9 +132,14 @@ export default function ProductsSection() {
 
             <AddToCartButton
               type="button"
+              disabled={product.inStock === false}
               onClick={() => addToCart(product.id)}
             >
-              {t("shop.addToCart")}
+              {t(
+                product.inStock === false
+                  ? "shop.outOfStock"
+                  : "shop.addToCart"
+              )}
             </AddToCartButton>
 
             <ProductQuantity>

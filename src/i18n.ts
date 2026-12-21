@@ -70,6 +70,8 @@ i18n.use(initReactI18next).init({
           clearCart: "Svuota il carrello",
           confirmClearCart: "Sei sicuro di voler svuotare il carrello?",
           backToProducts: "Torna ai prodotti",
+          inStock: "Disponibile",
+          outOfStock: "Esaurito",
         },
         oil: {
           title: "Il nostro olio",
@@ -192,6 +194,8 @@ i18n.use(initReactI18next).init({
           clearCart: "Clear cart",
           confirmClearCart: "Are you sure you want to clear your cart?",
           backToProducts: "Back to products",
+          inStock: "In stock",
+          outOfStock: "Out of stock",
         },
         oil: {
           title: "Our olive oil",
@@ -315,6 +319,8 @@ i18n.use(initReactI18next).init({
           clearCart: "Warenkorb leeren",
           confirmClearCart: "Möchten Sie den Warenkorb wirklich leeren?",
           backToProducts: "Zurück zu den Produkten",
+          inStock: "Auf Lager",
+          outOfStock: "Nicht verfügbar",
         },
 
         oil: {
@@ -443,6 +449,8 @@ i18n.use(initReactI18next).init({
           clearCart: "Vider le panier",
           confirmClearCart: "Voulez-vous vraiment vider votre panier ?",
           backToProducts: "Retour aux produits",
+          inStock: "En stock",
+          outOfStock: "Rupture de stock",
         },
 
         oil: {
