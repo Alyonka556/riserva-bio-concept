@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCart } from "../context/cartContext";
+import { ShoppingCart, Menu, X } from "lucide-react";
 
 import {
   HeaderContainer,
@@ -119,7 +120,11 @@ function Header() {
     aria-label={`${t("shop.cartTitle")}: ${totalQuantity}`}
     onClick={() => setIsMenuOpen(false)}
   >
-    <span aria-hidden="true">🛒</span>
+    <ShoppingCart
+  size={26}
+  strokeWidth={1.8}
+  aria-hidden="true"
+/>
 
     {totalQuantity > 0 && (
       <CartBadge aria-hidden="true">
@@ -136,7 +141,11 @@ function Header() {
     aria-controls="main-navigation"
     onClick={() => setIsMenuOpen((previous) => !previous)}
   >
-    ☰
+    {isMenuOpen ? (
+  <X size={28} strokeWidth={1.8} aria-hidden="true" />
+) : (
+  <Menu size={28} strokeWidth={1.8} aria-hidden="true" />
+)}
   </MenuButton>
 </HeaderActions>
     </HeaderContainer>
