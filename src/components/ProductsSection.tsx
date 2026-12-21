@@ -3,6 +3,7 @@ import { useCart } from "../context/cartContext";
 import { products, type Product, type ProductCategory } from "../data/products";
 
 import { useTranslation } from "react-i18next";
+import { Trash2 } from "lucide-react";
 
 import oliveImage from "../assets/hero-olive-480.webp";
 import {
@@ -24,6 +25,7 @@ import {
   CartItemContent,
   CartQuantity,
   CartLineTotal,
+  ClearCartButton,
 } from "./ProductsSection.styled";
 
 const categories: (ProductCategory | "all")[] = [
@@ -59,6 +61,7 @@ export default function ProductsSection() {
     cart,
     addToCart,
     removeFromCart,
+    clearCart,
     totalCents,
   } = useCart();
 
@@ -170,7 +173,7 @@ export default function ProductsSection() {
           </ProductCard>
         ))}
       </ProductList>
-     <CartPanel id="carrello" aria-labelledby="cart-title">
+      <CartPanel id="carrello" aria-labelledby="cart-title">
         <h2 id="cart-title">{t("shop.cartTitle")}</h2>
 
         {cartProducts.length === 0 ? (
@@ -243,6 +246,24 @@ export default function ProductsSection() {
               <span>{t("shop.total")}</span>
               <strong>{formatPrice.format(totalCents / 100)}</strong>
             </CartTotal>
+            <ClearCartButton
+              type="button"
+              onClick={() => {
+                if (window.confirm(t("shop.confirmClearCart"))) {
+                  clearCart();
+
+                  requestAnimationFrame(() => {
+                    document.getElementById("carrello")?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "start",
+                    });
+                  });
+                }
+              }}
+            >
+              <Trash2 size={18} aria-hidden="true" />
+              {t("shop.clearCart")}
+            </ClearCartButton>
           </>
         )}
       </CartPanel>

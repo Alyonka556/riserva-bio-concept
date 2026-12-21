@@ -273,3 +273,34 @@ export const CartLineTotal = styled.strong`
   font-weight: 600;
   color: #435333;
 `;
+
+export const ClearCartButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 10px 16px;
+  border: 1px solid #687d45;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #435333;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #e8ecdf;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #687d45;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 540px) {
+    width: 100%;
+  }
+`;
