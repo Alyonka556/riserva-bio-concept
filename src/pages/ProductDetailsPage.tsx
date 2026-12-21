@@ -24,6 +24,7 @@ import {
     QuantitySelector,
     QuantityButton,
     QuantityValue,
+    DescriptionSection,
 } from "./ProductDetailsPage.styled";
 
 export default function ProductDetailsPage() {
@@ -146,6 +147,13 @@ export default function ProductDetailsPage() {
                     </p>
                 </DetailsContent>
             </DetailsLayout>
+
+            <DescriptionSection aria-labelledby="product-description">
+                <h2 id="product-description">
+                    {t("shop.descriptionTitle")}
+                </h2>
+                <p>{t(product.descriptionKey)}</p>
+            </DescriptionSection>
         </DetailsContainer>
     );
 }

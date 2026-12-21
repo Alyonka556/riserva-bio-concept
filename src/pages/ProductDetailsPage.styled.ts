@@ -125,3 +125,33 @@ export const QuantityValue = styled.span`
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 `;
+
+export const DescriptionSection = styled.section`
+  margin-top: 48px;
+  padding: 32px;
+  background-color: #f5f6f1;
+  border: 1px solid #e3e7dd;
+  border-radius: 12px;
+
+  h2 {
+    margin: 0 0 16px;
+    color: #39462b;
+    font-size: 24px;
+  }
+
+  p {
+    margin: 0;
+    color: #4b5245;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 768px) {
+    margin-top: 32px;
+    padding: 20px;
+
+    h2 {
+      font-size: 20px;
+    }
+  }
+`;

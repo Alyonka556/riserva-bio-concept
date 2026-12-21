@@ -72,6 +72,23 @@ i18n.use(initReactI18next).init({
           backToProducts: "Torna ai prodotti",
           inStock: "Disponibile",
           outOfStock: "Esaurito",
+          descriptions: {
+            oliveOil:
+              "Olio extravergine di oliva biologico prodotto a Tuscania. Ideale per condire insalate, verdure, bruschette e piatti della cucina mediterranea.",
+
+            oliveCream:
+              "Crema di olive biologiche, ideale da spalmare sul pane, sulle bruschette o per arricchire antipasti e piatti mediterranei.",
+
+            artichokeCream:
+              "Crema di carciofi biologici dal gusto delicato. Ottima per accompagnare crostini, pasta e antipasti.",
+
+            artichokes:
+              "Carciofini biologici conservati in olio extravergine di oliva, ideali per antipasti e aperitivi.",
+
+            giftBox:
+              "Una selezione di olio extravergine di oliva biologico e antipasti, pensata per chi ama i sapori autentici della cucina italiana.",
+          },
+          descriptionTitle: "Descrizione del prodotto",
         },
         oil: {
           title: "Il nostro olio",
@@ -196,6 +213,23 @@ i18n.use(initReactI18next).init({
           backToProducts: "Back to products",
           inStock: "In stock",
           outOfStock: "Out of stock",
+          descriptions: {
+            oliveOil:
+              "Organic extra virgin olive oil produced in Tuscania. Ideal for dressing salads, vegetables, bruschetta and Mediterranean dishes.",
+
+            oliveCream:
+              "Organic olive spread, perfect for bread, bruschetta and adding flavour to Mediterranean appetisers and dishes.",
+
+            artichokeCream:
+              "Organic artichoke spread with a delicate flavour. Ideal with crostini, pasta and appetisers.",
+
+            artichokes:
+              "Organic artichokes preserved in extra virgin olive oil, perfect for appetisers and aperitifs.",
+
+            giftBox:
+              "A selection of organic extra virgin olive oil and appetisers for those who love authentic Italian flavours.",
+          },
+          descriptionTitle: "Product description",
         },
         oil: {
           title: "Our olive oil",
@@ -321,6 +355,23 @@ i18n.use(initReactI18next).init({
           backToProducts: "Zurück zu den Produkten",
           inStock: "Auf Lager",
           outOfStock: "Nicht verfügbar",
+          descriptions: {
+            oliveOil:
+              "Natives Bio-Olivenöl extra aus Tuscania. Ideal für Salate, Gemüse, Bruschetta und mediterrane Gerichte.",
+
+            oliveCream:
+              "Bio-Olivencreme, ideal als Brotaufstrich, für Bruschetta und zur Verfeinerung mediterraner Vorspeisen und Gerichte.",
+
+            artichokeCream:
+              "Bio-Artischockencreme mit mildem Geschmack. Ideal zu Crostini, Pasta und Vorspeisen.",
+
+            artichokes:
+              "Bio-Artischocken in nativem Olivenöl extra, ideal für Vorspeisen und Aperitifs.",
+
+            giftBox:
+              "Eine Auswahl an nativem Bio-Olivenöl extra und Vorspeisen für Liebhaber authentischer italienischer Küche.",
+          },
+          descriptionTitle: "Produktbeschreibung",
         },
 
         oil: {
@@ -451,6 +502,23 @@ i18n.use(initReactI18next).init({
           backToProducts: "Retour aux produits",
           inStock: "En stock",
           outOfStock: "Rupture de stock",
+          descriptions: {
+            oliveOil:
+              "Huile d’olive vierge extra biologique produite à Tuscania. Idéale pour assaisonner les salades, les légumes, les bruschettas et les plats méditerranéens.",
+
+            oliveCream:
+              "Crème d’olives biologiques, idéale à tartiner sur du pain ou des bruschettas et pour accompagner les plats méditerranéens.",
+
+            artichokeCream:
+              "Crème d’artichauts biologiques au goût délicat. Idéale pour accompagner les croûtons, les pâtes et les entrées.",
+
+            artichokes:
+              "Artichauts biologiques conservés dans de l’huile d’olive vierge extra, parfaits pour les entrées et les apéritifs.",
+
+            giftBox:
+              "Une sélection d’huile d’olive vierge extra biologique et de produits pour l’apéritif, destinée aux amateurs de saveurs italiennes authentiques.",
+          },
+          descriptionTitle: "Description du produit",
         },
 
         oil: {

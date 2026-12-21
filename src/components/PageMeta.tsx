@@ -43,7 +43,7 @@ function PageMeta() {
     : t(`seo.${page}.title`);
 
   const description = product
-    ? `${productLabel}. ${t("shop.demoNotice")}`
+    ? `${t(product.descriptionKey)} ${t("shop.demoNotice")}`
     : t(`seo.${page}.description`);
 
   const language = i18n.resolvedLanguage || "it";
