@@ -155,3 +155,90 @@ export const DescriptionSection = styled.section`
     }
   }
 `;
+
+export const CharacteristicsSection = styled.section`
+  margin-top: 32px;
+
+  h2 {
+    margin-bottom: 20px;
+    color: #39462b;
+    font-size: 24px;
+  }
+
+  @media (max-width: 768px) {
+    h2 {
+      font-size: 20px;
+    }
+  }
+`;
+
+export const CharacteristicsList = styled.dl`
+  margin: 0;
+  border: 1px solid #e3e7dd;
+  border-radius: 12px;
+  overflow: hidden;
+`;
+
+export const CharacteristicRow = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px 20px;
+
+  &:nth-child(odd) {
+    background-color: #f5f6f1;
+  }
+
+  dt {
+    font-weight: 600;
+    color: #435333;
+  }
+
+  dd {
+    margin: 0;
+    color: #4b5245;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 480px) {
+    padding: 12px;
+    gap: 8px;
+    font-size: 14px;
+  }
+`;
+
+export const RelatedProductsSection = styled.section`
+  margin-top: 48px;
+
+  h2 {
+    margin-bottom: 24px;
+    color: #39462b;
+    font-size: 24px;
+  }
+
+  @media (max-width: 768px) {
+    margin-top: 32px;
+
+    h2 {
+      font-size: 20px;
+    }
+  }
+`;
+
+export const RelatedProductsList = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+`;

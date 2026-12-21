@@ -89,6 +89,15 @@ i18n.use(initReactI18next).init({
               "Una selezione di olio extravergine di oliva biologico e antipasti, pensata per chi ama i sapori autentici della cucina italiana.",
           },
           descriptionTitle: "Descrizione del prodotto",
+          characteristics: {
+            title: "Caratteristiche del prodotto",
+            category: "Categoria",
+            packaging: "Confezione",
+            volume: "Volume",
+            weight: "Peso",
+            availability: "Disponibilità",
+          },
+          relatedProducts: "Ti potrebbe interessare anche",
         },
         oil: {
           title: "Il nostro olio",
@@ -230,6 +239,15 @@ i18n.use(initReactI18next).init({
               "A selection of organic extra virgin olive oil and appetisers for those who love authentic Italian flavours.",
           },
           descriptionTitle: "Product description",
+          characteristics: {
+            title: "Product specifications",
+            category: "Category",
+            packaging: "Packaging",
+            volume: "Volume",
+            weight: "Weight",
+            availability: "Availability",
+          },
+          relatedProducts: "You may also like",
         },
         oil: {
           title: "Our olive oil",
@@ -372,6 +390,15 @@ i18n.use(initReactI18next).init({
               "Eine Auswahl an nativem Bio-Olivenöl extra und Vorspeisen für Liebhaber authentischer italienischer Küche.",
           },
           descriptionTitle: "Produktbeschreibung",
+          characteristics: {
+            title: "Produkteigenschaften",
+            category: "Kategorie",
+            packaging: "Verpackung",
+            volume: "Volumen",
+            weight: "Gewicht",
+            availability: "Verfügbarkeit",
+          },
+          relatedProducts: "Das könnte Ihnen auch gefallen",
         },
 
         oil: {
@@ -519,6 +546,15 @@ i18n.use(initReactI18next).init({
               "Une sélection d’huile d’olive vierge extra biologique et de produits pour l’apéritif, destinée aux amateurs de saveurs italiennes authentiques.",
           },
           descriptionTitle: "Description du produit",
+          characteristics: {
+            title: "Caractéristiques du produit",
+            category: "Catégorie",
+            packaging: "Conditionnement",
+            volume: "Volume",
+            weight: "Poids",
+            availability: "Disponibilité",
+          },
+          relatedProducts: "Vous aimerez peut-être aussi",
         },
 
         oil: {
