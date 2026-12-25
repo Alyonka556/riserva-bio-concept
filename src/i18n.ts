@@ -98,6 +98,7 @@ i18n.use(initReactI18next).init({
             availability: "Disponibilità",
           },
           relatedProducts: "Ti potrebbe interessare anche",
+          quantityToAdd: "Quantità da aggiungere",
         },
         oil: {
           title: "Il nostro olio",
@@ -248,6 +249,7 @@ i18n.use(initReactI18next).init({
             availability: "Availability",
           },
           relatedProducts: "You may also like",
+          quantityToAdd: "Quantity to add",
         },
         oil: {
           title: "Our olive oil",
@@ -399,6 +401,7 @@ i18n.use(initReactI18next).init({
             availability: "Verfügbarkeit",
           },
           relatedProducts: "Das könnte Ihnen auch gefallen",
+          quantityToAdd: "Menge zum Hinzufügen",
         },
 
         oil: {
@@ -555,6 +558,7 @@ i18n.use(initReactI18next).init({
             availability: "Disponibilité",
           },
           relatedProducts: "Vous aimerez peut-être aussi",
+          quantityToAdd: "Quantité à ajouter",
         },
 
         oil: {

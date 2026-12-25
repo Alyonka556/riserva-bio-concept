@@ -22,7 +22,7 @@ z-index: 1000;
 export const MenuOverlay = styled.div`
   display: none;
 
-  @media screen and (max-width: 1024px) {
+  @media screen and (max-width: 1280px) {
     display: block;
     position: fixed;
     inset: 0;
@@ -34,13 +34,14 @@ export const MenuOverlay = styled.div`
 export const Navigation = styled.nav<{ $isOpen: boolean }>`
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 18px;
   background-color: #faf8f2;
 
-  @media screen and (max-width: 1024px) {
+  @media screen and (max-width: 1280px) {
     display: ${({ $isOpen }) => ($isOpen ? "flex" : "none")};
 
     flex-direction: column;
+    gap: 14px;
     position: absolute;
     top: 100%;
     left: 0;
@@ -117,7 +118,7 @@ export const MenuButton = styled.button`
   background: transparent;
   color: #1f2d1f;
 
-  @media screen and (max-width: 1024px) {
+  @media screen and (max-width: 1280px) {
   display: flex;
 align-items: center;
 justify-content: center;
@@ -136,26 +137,50 @@ min-height: 44px;
 export const LanguageSwitcher = styled.div`
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+  padding-right: 16px;
+  border-right: 1px solid #d9ddce;
+
+  @media screen and (max-width: 1280px) {
+    padding-right: 0;
+    padding-bottom: 12px;
+    border-right: none;
+    border-bottom: 1px solid #d9ddce;
+  }
 `;
 
 export const LanguageButton = styled.button<{ $active: boolean }>`
+  min-width: 32px;
+  min-height: 32px;
   padding: 4px 6px;
   border: none;
-  background: transparent;
-  color: ${({ $active }) => ($active ? "#556b2f" : "#777")};
+  border-radius: 6px;
+
+  background-color: ${({ $active }) =>
+    $active ? "#e5e9dd" : "transparent"};
+
+  color: ${({ $active }) =>
+    $active ? "#435333" : "#62685d"};
+
   font-size: 13px;
-  font-weight: ${({ $active }) => ($active ? "700" : "500")};
+  font-weight: ${({ $active }) =>
+    $active ? "700" : "500"};
+
   cursor: pointer;
 
   &:hover {
-    color: #556b2f;
+    background-color: #edf0e7;
+    color: #435333;
   }
 
   &:focus-visible {
     outline: 2px solid #556b2f;
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline-offset: 3px;
+  }
+
+  @media screen and (max-width: 1280px) {
+    min-width: 44px;
+    min-height: 44px;
   }
 `;
 
