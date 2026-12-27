@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/riserva-bio-concept/favicon-olive.svg" />
+  <link rel="apple-touch-icon" href="/riserva-bio-concept/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta
+  name="description"
+  content="Frondaliva Bio — progetto e-commerce dimostrativo dedicato all’olio extravergine di oliva e ai sapori mediterranei."
+/>
+ <meta property="og:title" content="Frondaliva Bio" />
+<meta
+  property="og:description"
+  content="Un progetto e-commerce dimostrativo ispirato ai sapori mediterranei."
+/>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alyonka556.github.io/riserva-bio-concept/" />
+  <meta property="og:image" content="https://alyonka556.github.io/riserva-bio-concept/og-image.webp" />
+  <title>Frondaliva Bio | Olio e sapori mediterranei</title>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const redirect = params.get("redirect");
+
+    if (redirect !== null) {
+      const base = "/riserva-bio-concept/";
+      const route = redirect.replace(/^\/+/, "");
+
+      window.history.replaceState(
+        null,
+        "",
+        base + route
+      );
+    }
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
