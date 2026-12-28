@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import "./App.css";
 import { Routes, Route, useLocation, matchPath } from "react-router-dom";
+import ShoppingAssistant from "./components/assistant/ShoppingAssistant";
 
 import Header from "./components/Header";
 import PageMeta from "./components/PageMeta";
@@ -12,9 +13,7 @@ import ScrollToHash from "./components/ScrollToHash";
 import CartProvider from "./context/CartProvider";
 
 const RiconoscimentiPage = lazy(() => import("./pages/RiconoscimentiPage"));
-const ProductDetailsPage = lazy(
-  () => import("./pages/ProductDetailsPage")
-);
+const ProductDetailsPage = lazy(() => import("./pages/ProductDetailsPage"));
 
 function App() {
   const location = useLocation();
@@ -34,15 +33,13 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/riconoscimenti" element={<RiconoscimentiPage />} />
-          <Route
-            path="/products/:id"
-            element={<ProductDetailsPage />}
-          />
+          <Route path="/products/:id" element={<ProductDetailsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
 
       {!isNotFound && <Footer />}
+      {!isNotFound && <ShoppingAssistant />}
     </CartProvider>
   );
 }
