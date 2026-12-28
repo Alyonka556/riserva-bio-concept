@@ -1,11 +1,13 @@
 const allowedOrigins = [
   "https://alyonka556.github.io",
   "http://localhost:5173",
-  "http://localhost:4173"
+  "http://localhost:4173",
 ];
 
-const MAX_BODY_BYTES = 4096;
+const MAX_BODY_BYTES = 16384;
 const MAX_MESSAGE_LENGTH = 500;
+const MAX_HISTORY_LENGTH = 10;
+const MAX_ASSISTANT_MESSAGE_LENGTH = 1600;
 
 export default {
   async fetch(request, env) {
@@ -14,7 +16,7 @@ export default {
     const corsHeaders = {
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
-      "Vary": "Origin"
+      Vary: "Origin",
     };
 
     if (allowedOrigins.includes(origin)) {
@@ -24,7 +26,7 @@ export default {
     const json = (data, status = 200) =>
       Response.json(data, {
         status,
-        headers: corsHeaders
+        headers: corsHeaders,
       });
 
     if (origin && !allowedOrigins.includes(origin)) {
@@ -34,7 +36,7 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, {
         status: 204,
-        headers: corsHeaders
+        headers: corsHeaders,
       });
     }
 
@@ -78,27 +80,53 @@ export default {
 
       rawBody += decoder.decode();
       body = JSON.parse(rawBody);
-
     } catch {
       return json({ error: "Invalid JSON" }, 400);
     }
 
-    const message = body?.message;
+    const conversation =
+      body?.messages !== undefined
+        ? body.messages
+        : [{ role: "user", content: body?.message }];
 
     if (
-      typeof message !== "string" ||
-      !message.trim() ||
-      message.length > MAX_MESSAGE_LENGTH
+      !Array.isArray(conversation) ||
+      conversation.length === 0 ||
+      conversation.length > MAX_HISTORY_LENGTH
     ) {
-      return json({ error: "Invalid message" }, 400);
+      return json({ error: "Invalid conversation" }, 400);
     }
 
+    const isValid = conversation.every((item, index) => {
+      const expectedRole = index % 2 === 0 ? "user" : "assistant";
+
+      const maxLength =
+        expectedRole === "user"
+          ? MAX_MESSAGE_LENGTH
+          : MAX_ASSISTANT_MESSAGE_LENGTH;
+
+      return (
+        item?.role === expectedRole &&
+        typeof item.content === "string" &&
+        item.content.trim().length > 0 &&
+        item.content.length <= maxLength
+      );
+    });
+
+    if (!isValid || conversation[conversation.length - 1].role !== "user") {
+      return json({ error: "Invalid conversation messages" }, 400);
+    }
+
+    const cleanMessages = conversation.map(({ role, content }) => ({
+      role,
+      content: content.trim(),
+    }));
+
     try {
-      const ip =
-        request.headers.get("CF-Connecting-IP") || "unknown";
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
 
       const { success } = await env.RATE_LIMITER.limit({
-        key: ip
+        key: ip,
       });
 
       if (!success) {
@@ -120,30 +148,25 @@ export default {
                 ingredients or product availability.
                 Only discuss olive oil, food and shopping assistance.
                 Do not request personal or payment information.
-              `
+              `,
             },
             {
-              role: "user",
-              content: message.trim()
-            }
+              ...cleanMessages,
+            },
           ],
-          max_tokens: 250
-        }
+          max_tokens: 250,
+        },
       );
 
-      if (
-        typeof result.response !== "string" ||
-        !result.response.trim()
-      ) {
+      if (typeof result.response !== "string" || !result.response.trim()) {
         return json({ error: "Invalid AI response" }, 502);
       }
 
       return json({
-        reply: result.response
+        reply: result.response,
       });
-
     } catch {
       return json({ error: "AI service unavailable" }, 500);
     }
-  }
+  },
 };

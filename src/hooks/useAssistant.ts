@@ -1,9 +1,6 @@
 import { useState, useRef } from "react";
 
-import type {
-  ChatMessage,
-  AssistantStatus,
-} from "../types/assistant";
+import type { ChatMessage, AssistantStatus } from "../types/assistant";
 
 import {
   fetchAssistantReply,
@@ -13,9 +10,7 @@ import {
 export function useAssistant() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [status, setStatus] = useState<AssistantStatus>("idle");
-  const [error, setError] = useState<"rateLimit" | "generic" | null>(
-    null
-  );
+  const [error, setError] = useState<"rateLimit" | "generic" | null>(null);
 
   const isPending = useRef(false);
 
@@ -38,7 +33,7 @@ export function useAssistant() {
     setError(null);
 
     try {
-      const reply = await fetchAssistantReply(text);
+      const reply = await fetchAssistantReply(text, messages);
 
       const assistantMessage: ChatMessage = {
         id: crypto.randomUUID(),
@@ -49,16 +44,14 @@ export function useAssistant() {
 
       setMessages((prev) => [...prev, assistantMessage]);
       setStatus("idle");
-
     } catch (err) {
       setError(
         err instanceof AssistantApiError && err.status === 429
           ? "rateLimit"
-          : "generic"
+          : "generic",
       );
 
       setStatus("error");
-
     } finally {
       isPending.current = false;
     }

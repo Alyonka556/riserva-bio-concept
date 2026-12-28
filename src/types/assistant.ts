@@ -7,7 +7,13 @@ export type ChatMessage = {
   createdAt: number;
 };
 
-export type AssistantStatus =
-  | "idle"
-  | "loading"
-  | "error";
+export type AssistantStatus = "idle" | "loading" | "error";
+
+export type AssistantConversationMessage = {
+  role: MessageRole;
+  content: string;
+};
+
+export type AssistantRequest = {
+  messages: AssistantConversationMessage[];
+};
