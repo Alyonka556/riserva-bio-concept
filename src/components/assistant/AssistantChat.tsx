@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, type FormEvent } from "react";
 import { Send, Trash2 } from "lucide-react";
 import { useAssistant } from "../../hooks/useAssistant";
 import ChatMessage from "./ChatMessage";
+import { useTranslation } from "react-i18next";
 
 import {
   ChatContainer,
@@ -15,8 +16,12 @@ import {
 } from "./AssistantChat.styled";
 
 function AssistantChat() {
+  const { t } = useTranslation();
   const [input, setInput] = useState("");
-  const { messages, sendMessage, clearMessages } = useAssistant();
+  const { messages, sendMessage, clearMessages, status, error } =
+    useAssistant();
+
+  const isLoading = status === "loading";
 
   const messagesRef = useRef<HTMLDivElement>(null);
 
@@ -31,7 +36,7 @@ function AssistantChat() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (!input.trim()) return;
+    if (!input.trim() || isLoading) return;
 
     sendMessage(input);
     setInput("");
@@ -40,24 +45,33 @@ function AssistantChat() {
   return (
     <ChatContainer aria-labelledby="assistant-title">
       <ChatHeader>
-        <ChatTitle id="assistant-title">Frondaliva Bio Assistant</ChatTitle>
+        <ChatTitle id="assistant-title">{t("assistant.title")}</ChatTitle>
         <ClearButton
           type="button"
           onClick={clearMessages}
-          disabled={messages.length === 0}
-          aria-label="Cancella conversazione"
-          title="Cancella conversazione"
+          disabled={messages.length === 0 || isLoading}
+          aria-label={t("assistant.clear")}
+          title={t("assistant.clear")}
         >
           <Trash2 size={20} />
         </ClearButton>
       </ChatHeader>
 
       <ChatMessages role="log" aria-live="polite" ref={messagesRef}>
-        <p>Il servizio AI non è ancora collegato.</p>
+        <p>{t("assistant.welcome")}</p>
 
         {messages.map((message) => (
           <ChatMessage key={message.id} message={message} />
         ))}
+        {isLoading && <p role="status">{t("assistant.loading")}</p>}
+
+        {error && (
+          <p role="alert">
+            {t(
+              error === "rateLimit" ? "assistant.rateLimit" : "assistant.error",
+            )}
+          </p>
+        )}
       </ChatMessages>
 
       <ChatForm onSubmit={handleSubmit}>
@@ -65,15 +79,16 @@ function AssistantChat() {
           type="text"
           value={input}
           onChange={(event) => setInput(event.target.value)}
-          placeholder="Scrivi un messaggio..."
-          aria-label="Messaggio"
+          placeholder={t("assistant.placeholder")}
+          aria-label={t("assistant.message")}
           maxLength={500}
+          disabled={isLoading}
         />
 
         <SendButton
           type="submit"
-          disabled={!input.trim()}
-          aria-label="Invia messaggio"
+          disabled={!input.trim() || isLoading}
+          aria-label={t("assistant.send")}
         >
           <Send size={20} />
         </SendButton>

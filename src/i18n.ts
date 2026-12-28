@@ -18,6 +18,7 @@ i18n.use(initReactI18next).init({
           loading: "Sto preparando una risposta...",
           error: "Si è verificato un errore. Riprova.",
           unavailable: "Il servizio AI non è ancora collegato.",
+          rateLimit: "Troppe richieste. Attendi un minuto e riprova.",
         },
         seo: {
           home: {
@@ -172,6 +173,7 @@ i18n.use(initReactI18next).init({
           loading: "Preparing a response...",
           error: "Something went wrong. Please try again.",
           unavailable: "The AI service is not connected yet.",
+          rateLimit: "Too many requests. Wait a minute and try again.",
         },
         seo: {
           home: {
@@ -323,6 +325,8 @@ i18n.use(initReactI18next).init({
           loading: "Ich bereite eine Antwort vor...",
           error: "Ein Fehler ist aufgetreten. Bitte versuche es erneut.",
           unavailable: "Der KI-Dienst ist noch nicht verbunden.",
+          rateLimit:
+            "Zu viele Anfragen. Warte eine Minute und versuche es erneut.",
         },
         seo: {
           home: {
@@ -483,6 +487,7 @@ i18n.use(initReactI18next).init({
           loading: "Je prépare une réponse...",
           error: "Une erreur est survenue. Veuillez réessayer.",
           unavailable: "Le service IA n’est pas encore connecté.",
+          rateLimit: "Trop de requêtes. Attendez une minute et réessayez.",
         },
         seo: {
           home: {
