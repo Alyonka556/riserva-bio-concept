@@ -27,6 +27,10 @@ export const ChatContainer = styled.section`
 `;
 
 export const ChatHeader = styled.header`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 18px;
   background: #4b552f;
   color: #ffffff;
@@ -76,6 +80,29 @@ export const SendButton = styled.button`
   background: #4b552f;
   color: #ffffff;
   cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+`;
+
+export const ClearButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
 
   &:disabled {
     opacity: 0.5;

@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from "react";
-import { Send } from "lucide-react";
+import { useState, useEffect, useRef, type FormEvent } from "react";
+import { Send, Trash2 } from "lucide-react";
 import { useAssistant } from "../../hooks/useAssistant";
+import ChatMessage from "./ChatMessage";
 
 import {
   ChatContainer,
@@ -10,11 +11,22 @@ import {
   ChatForm,
   ChatInput,
   SendButton,
+  ClearButton,
 } from "./AssistantChat.styled";
 
 function AssistantChat() {
   const [input, setInput] = useState("");
-  const { messages, sendMessage } = useAssistant();
+  const { messages, sendMessage, clearMessages } = useAssistant();
+
+  const messagesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = messagesRef.current;
+
+    if (container) {
+      container.scrollTop = container.scrollHeight;
+    }
+  }, [messages]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -28,16 +40,23 @@ function AssistantChat() {
   return (
     <ChatContainer aria-labelledby="assistant-title">
       <ChatHeader>
-        <ChatTitle id="assistant-title">
-          Frondaliva Bio Assistant
-        </ChatTitle>
+        <ChatTitle id="assistant-title">Frondaliva Bio Assistant</ChatTitle>
+        <ClearButton
+          type="button"
+          onClick={clearMessages}
+          disabled={messages.length === 0}
+          aria-label="Cancella conversazione"
+          title="Cancella conversazione"
+        >
+          <Trash2 size={20} />
+        </ClearButton>
       </ChatHeader>
 
-      <ChatMessages role="log" aria-live="polite">
+      <ChatMessages role="log" aria-live="polite" ref={messagesRef}>
         <p>Il servizio AI non è ancora collegato.</p>
 
         {messages.map((message) => (
-          <p key={message.id}>{message.content}</p>
+          <ChatMessage key={message.id} message={message} />
         ))}
       </ChatMessages>
 

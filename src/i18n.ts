@@ -6,6 +6,19 @@ i18n.use(initReactI18next).init({
   resources: {
     it: {
       translation: {
+        assistant: {
+          title: "Assistente Frondaliva Bio",
+          welcome: "Ciao! Come posso aiutarti a scegliere i nostri prodotti?",
+          placeholder: "Scrivi un messaggio...",
+          message: "Messaggio",
+          open: "Apri assistente",
+          close: "Chiudi assistente",
+          send: "Invia messaggio",
+          clear: "Cancella conversazione",
+          loading: "Sto preparando una risposta...",
+          error: "Si è verificato un errore. Riprova.",
+          unavailable: "Il servizio AI non è ancora collegato.",
+        },
         seo: {
           home: {
             title: `${BRAND_NAME} — Olio e sapori mediterranei`,
@@ -147,6 +160,19 @@ i18n.use(initReactI18next).init({
 
     en: {
       translation: {
+        assistant: {
+          title: "Frondaliva Bio Assistant",
+          welcome: "Hello! How can I help you choose our products?",
+          placeholder: "Write a message...",
+          message: "Message",
+          open: "Open assistant",
+          close: "Close assistant",
+          send: "Send message",
+          clear: "Clear conversation",
+          loading: "Preparing a response...",
+          error: "Something went wrong. Please try again.",
+          unavailable: "The AI service is not connected yet.",
+        },
         seo: {
           home: {
             title: `${BRAND_NAME} — Olive Oil and Mediterranean Flavours`,
@@ -285,6 +311,19 @@ i18n.use(initReactI18next).init({
     },
     de: {
       translation: {
+        assistant: {
+          title: "Frondaliva Bio Assistent",
+          welcome: "Hallo! Wie kann ich dir bei der Produktauswahl helfen?",
+          placeholder: "Nachricht schreiben...",
+          message: "Nachricht",
+          open: "Assistent öffnen",
+          close: "Assistent schließen",
+          send: "Nachricht senden",
+          clear: "Unterhaltung löschen",
+          loading: "Ich bereite eine Antwort vor...",
+          error: "Ein Fehler ist aufgetreten. Bitte versuche es erneut.",
+          unavailable: "Der KI-Dienst ist noch nicht verbunden.",
+        },
         seo: {
           home: {
             title: `${BRAND_NAME} — Olivenöl und mediterrane Aromen`,
@@ -431,6 +470,20 @@ i18n.use(initReactI18next).init({
     },
     fr: {
       translation: {
+        assistant: {
+          title: "Assistant Frondaliva Bio",
+          welcome:
+            "Bonjour ! Comment puis-je vous aider à choisir nos produits ?",
+          placeholder: "Écrivez un message...",
+          message: "Message",
+          open: "Ouvrir l’assistant",
+          close: "Fermer l’assistant",
+          send: "Envoyer le message",
+          clear: "Effacer la conversation",
+          loading: "Je prépare une réponse...",
+          error: "Une erreur est survenue. Veuillez réessayer.",
+          unavailable: "Le service IA n’est pas encore connecté.",
+        },
         seo: {
           home: {
             title: `${BRAND_NAME} — Huile d’olive et saveurs méditerranéennes`,
