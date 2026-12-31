@@ -1,4 +1,8 @@
 import { assistantCatalog } from "./catalog";
+import {
+  getRequestedPackaging,
+  getRequestedBudget,
+} from "./recommendationFilters";
 const allowedOrigins = [
   "https://alyonka556.github.io",
   "http://localhost:5173",
@@ -123,6 +127,20 @@ export default {
       content: content.trim(),
     }));
 
+    const lastUserMessage = cleanMessages[cleanMessages.length - 1].content;
+
+    const requestedPackaging = getRequestedPackaging(lastUserMessage);
+
+    const requestedBudget = getRequestedBudget(lastUserMessage);
+
+    const eligibleProducts = assistantCatalog.filter(
+      (product) =>
+        product.inStock &&
+        (!requestedPackaging || product.packaging === requestedPackaging) &&
+        (requestedBudget === undefined ||
+          product.priceCents <= requestedBudget),
+    );
+
     try {
       const ip = request.headers.get("CF-Connecting-IP") || "unknown";
 
@@ -134,6 +152,29 @@ export default {
         return json({ error: "Too many requests" }, 429);
       }
 
+      if (eligibleProducts.length === 0) {
+        const messages = {
+          it: "Non ci sono prodotti disponibili che rispettano i criteri indicati. Vuoi modificare la ricerca?",
+          en: "No available products match your criteria. Would you like to adjust your search?",
+          de: "Keine verfügbaren Produkte entsprechen deinen Kriterien. Möchtest du deine Suche ändern?",
+          fr: "Aucun produit disponible ne correspond à tes critères. Souhaites-tu modifier ta recherche?",
+        };
+
+        const locale =
+          typeof body?.locale === "string"
+            ? body.locale.toLowerCase().split("-")[0]
+            : "it";
+
+        const reply = Object.hasOwn(messages, locale)
+          ? messages[locale]
+          : messages.it;
+
+        return json({
+          reply,
+          recommendedProductIds: [],
+        });
+      }
+
       const result = await env.AI.run(
         "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
         {
@@ -141,34 +182,42 @@ export default {
             {
               role: "system",
               content: `
-  You are the shopping assistant for Frondaliva Bio,
-  a fictional olive oil e-commerce project.
+You are the shopping assistant for Frondaliva Bio,
+a fictional olive oil e-commerce project.
 
-  Answer in the user's language.
-  Be friendly and concise.
-  Only discuss olive oil, food and shopping assistance.
+Answer entirely in the user's language.
+Do not mix languages.
+Be friendly and concise.
+Only discuss olive oil, food and shopping assistance.
 
-  The following catalog is your source of product information:
+Product catalog:
+${JSON.stringify(assistantCatalog)}
 
-  ${JSON.stringify(assistantCatalog)}
+Eligible product IDs:
+${JSON.stringify(eligibleProducts.map((product) => product.id))}
 
-  Rules:
-  - Recommend only products from this catalog.
-  - Recommend only products with inStock set to true.
-  - Respect the customer's stated budget.
-  - Prices are stored in cents. Divide by 100 for EUR.
-  - Include the correct product volume or weight.
-  - Do not invent products, prices, certifications,
-    ingredients or availability.
-  - Do not request personal or payment information.
-  - Explain that this is a demonstration store.
-  - If no product matches, explain why.
-  - Recommend at most 3 products.
+Rules:
+- Recommend only products whose IDs are in the eligible list.
+- Recommend at most 3 products.
+- Respect the customer's stated budget, volume and packaging.
+- Never substitute a different packaging type without permission.
+- Prices are stored in cents. Divide by 100 for EUR.
+- Packaging terminology:
+  bottle = bottiglia
+  can = lattina
+  bag-in-box = bag-in-box
+  jar = vasetto
+  box = confezione
+- Do not invent products, prices, certifications,
+  ingredients or availability.
+- Do not request personal or payment information.
+- Explain that this is a demonstration store.
 - Return a JSON object with reply and recommendedProductIds.
-- Use only exact product IDs from the catalog.
-- Return an empty array when no recommendation is needed.
-- Product prices and availability will be displayed by the interface.
-- Do not invent product details in the reply.
+- Use only exact eligible product IDs.
+- Return an empty array when no recommendation is needed
+  or no product matches.
+- If no product matches, explain why.
+- Product prices and details will be displayed by the interface.
 `,
             },
 
@@ -197,7 +246,7 @@ export default {
           },
         },
       );
-
+     
       let answer;
 
       try {
@@ -221,9 +270,7 @@ export default {
         .filter(
           (id) =>
             typeof id === "string" &&
-            assistantCatalog.some(
-              (product) => product.id === id && product.inStock,
-            ),
+            eligibleProducts.some((product) => product.id === id),
         )
         .slice(0, 3);
 
