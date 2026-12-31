@@ -1,3 +1,4 @@
+import { assistantCatalog } from "./catalog";
 const allowedOrigins = [
   "https://alyonka556.github.io",
   "http://localhost:5173",
@@ -140,30 +141,95 @@ export default {
             {
               role: "system",
               content: `
-                You are the shopping assistant for Frondaliva Bio,
-                a fictional olive oil e-commerce project.
-                Answer in the user's language.
-                Be friendly and concise.
-                Do not invent prices, certifications,
-                ingredients or product availability.
-                Only discuss olive oil, food and shopping assistance.
-                Do not request personal or payment information.
-              `,
+  You are the shopping assistant for Frondaliva Bio,
+  a fictional olive oil e-commerce project.
+
+  Answer in the user's language.
+  Be friendly and concise.
+  Only discuss olive oil, food and shopping assistance.
+
+  The following catalog is your source of product information:
+
+  ${JSON.stringify(assistantCatalog)}
+
+  Rules:
+  - Recommend only products from this catalog.
+  - Recommend only products with inStock set to true.
+  - Respect the customer's stated budget.
+  - Prices are stored in cents. Divide by 100 for EUR.
+  - Include the correct product volume or weight.
+  - Do not invent products, prices, certifications,
+    ingredients or availability.
+  - Do not request personal or payment information.
+  - Explain that this is a demonstration store.
+  - If no product matches, explain why.
+  - Recommend at most 3 products.
+- Return a JSON object with reply and recommendedProductIds.
+- Use only exact product IDs from the catalog.
+- Return an empty array when no recommendation is needed.
+- Product prices and availability will be displayed by the interface.
+- Do not invent product details in the reply.
+`,
             },
-            {
-              ...cleanMessages,
-            },
+
+            ...cleanMessages,
           ],
-          max_tokens: 250,
+          max_tokens: 300,
+
+          response_format: {
+            type: "json_schema",
+            json_schema: {
+              type: "object",
+              properties: {
+                reply: {
+                  type: "string",
+                },
+                recommendedProductIds: {
+                  type: "array",
+                  items: {
+                    type: "string",
+                  },
+                  maxItems: 3,
+                },
+              },
+              required: ["reply", "recommendedProductIds"],
+            },
+          },
         },
       );
 
-      if (typeof result.response !== "string" || !result.response.trim()) {
+      let answer;
+
+      try {
+        answer =
+          typeof result?.response === "string"
+            ? JSON.parse(result.response)
+            : result?.response;
+      } catch {
         return json({ error: "Invalid AI response" }, 502);
       }
 
+      if (
+        typeof answer?.reply !== "string" ||
+        !answer.reply.trim() ||
+        !Array.isArray(answer.recommendedProductIds)
+      ) {
+        return json({ error: "Invalid AI response" }, 502);
+      }
+
+      const recommendedProductIds = [...new Set(answer.recommendedProductIds)]
+        .filter(
+          (id) =>
+            typeof id === "string" &&
+            assistantCatalog.some(
+              (product) => product.id === id && product.inStock,
+            ),
+        )
+        .slice(0, 3);
+
       return json({
-        reply: result.response,
+        reply: answer.reply.trim(),
+        recommendedProductIds,
       });
     } catch {
       return json({ error: "AI service unavailable" }, 500);
